@@ -1,6 +1,5 @@
 def page6(gameState: dict) -> int:
-    res: int = -2                     # par défaut : cas non prévu
-
+    res: int = -2                     
     print("Après avoir recuperé des objets, tu te demande maintenat ce que tu va pouvoir faire des debris en bois de ton ancien bateau.")
 
     print("1 - Construire un abri  2 - Faire une canne à peche")
