@@ -1,11 +1,3 @@
-"""
-ascii_peche_plage : scène animée d'une personne pêchant dans l'eau d'une plage
-avec des vagues qui ondulant vers le rivage.
-
-Nécessite un terminal qui gère les couleurs ANSI (terminal Windows, VS Code,
-Linux, macOS). Sinon (IDLE, Thonny...), une version texte simple est affichée.
-"""
-
 import os
 import sys
 import time
@@ -150,9 +142,10 @@ def construire_grille(phase: int) -> list:
     largeur = len(FOND[0])
     grille = []
 
-    # Décalage vertical des vagues et du bouchon selon la phase
-    avance_vague = int(2.0 + 2.0 * ((phase % 10) / 9.0)) if (phase % 20) < 10 else int(
-        2.0 + 2.0 * (1.0 - ((phase - 10) % 10) / 9.0)
+    avance_vague = (
+        int(2.0 + 2.0 * ((phase % 10) / 9.0))
+        if (phase % 20) < 10
+        else int(2.0 + 2.0 * (1.0 - ((phase - 10) % 10) / 9.0))
     )
     y_bouchon = 31 + (phase % 3) - 1
 
@@ -168,9 +161,9 @@ def construire_grille(phase: int) -> list:
             if pixel == 3 and (x + y * 3) % 11 == 0:
                 pixel = 4
 
-            # Vagues qui avancent et ondulant dans l'eau (lignes 18..35)
+            # Vagues qui avancent et ondulent dans l'eau (lignes 18..35)
             if y >= 18:
-                creux = ((x + phase * 3) % 12 < 3)
+                creux = (x + phase * 3) % 12 < 3
                 front_vague = 19 + avance_vague + (1 if (x + phase * 2) % 6 == 0 else 0)
                 if y == front_vague or (y > 22 and (y + phase) % 7 == 0 and creux):
                     pixel = 2
@@ -215,13 +208,12 @@ def ascii_peche_plage(cycles: int = 36, delai: float = 0.09) -> None:
         print(VERSION_SIMPLE)
         return
 
-    print()
-    nb_lignes = len(FOND) // 2
+    commande_effacer = "cls" if os.name == "nt" else "clear"
     for phase in range(cycles):
+        os.system(commande_effacer)
         lignes = rendre_image(construire_grille(phase))
-        if phase > 0:
-            print(f"\033[{nb_lignes}A", end="")
-        print("\n".join(lignes))
+        print()
+        print("\n".join(lignes), flush=True)
         time.sleep(delai)
     print()
 

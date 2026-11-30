@@ -1,0 +1,15 @@
+def page34(gameState: dict) -> int:
+    res: int = -2
+
+    print("=== NUIT 3 ===")
+    print("Tu passes la troisième nuit près de la mer, à l'écoute du ressac.")
+    gameState["faim"] -= 10
+    print(f"Vie : {gameState['vie']} | Faim : {gameState['faim']}")
+
+    if gameState["faim"] <= 0 or gameState["vie"] <= 0:
+        res = -1
+    else:
+        gameState["jour"] = 4
+        res = 35
+
+    return res
