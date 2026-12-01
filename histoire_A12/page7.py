@@ -1,5 +1,5 @@
 from ASCII.ascii_choix_parcours import ascii_choix_parcours
-def page5(gameState: dict) -> int:
+def page7(gameState: dict) -> int:
     res: int = -2
 
     print("Tu as beaucoup marché et tu t'es perdue. Soit tu coupes par la forêt pour rentrer au campement, soit tu rentres par la plage.")
