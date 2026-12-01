@@ -4,7 +4,8 @@ def page5(gameState: dict) -> int:
                          
     if "fusée de détresse" in gameState["inventaire"]:
         print("Le bateau est très loin, mais il pourrait bien te sauver. Veux tu utiliser la fusée de détresse pour signaler ta position?")
-        choix: str = input("1 - Oui  2 - Non")
+        print("1 - Oui  2 - Non")
+        choix: str = input("> ")
         if choix == "1":
             print("Tu as utilisé la fusée de détresse. Mais le bateau est trop loin et ne te voit pas. Tu as perdu ta fusée de détresse. Tu dois maintenant trouver un autre moyen de survie.")
             gameState["inventaire"].remove("fusée de détresse")

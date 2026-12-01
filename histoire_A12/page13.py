@@ -1,10 +1,6 @@
-from ASCII.ascii_fievre import ascii_fievre
-
-
 def page13(gameState: dict) -> int:
     res: int = -2
 
-    ascii_fievre()
     print("=== JOUR 2 ===")
     print("Tu te réveilles trempé, pris de violents frissons et d'une forte fièvre.")
     print("1 - Aller dans la forêt chercher une plante pour te soigner")
