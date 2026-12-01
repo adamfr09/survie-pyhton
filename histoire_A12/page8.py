@@ -20,7 +20,7 @@ def page8(gameState: dict) -> int:
                     gameState["faim"] += 20
                     print("Tu grilles ton poisson au feu ! Faim +20, Vie +10.")
                 else:
-                    print("La chaleur du feu te redonne des forces. Vie +10.")
+                    print("La chaleur du feu te redonne des forces. Vie +10. Malheusereusement, tu n'as pas de nourriture à cuire.")
             else:
                 print("Dommage, tu n'as pas réussi à faire prendre le feu.")
             res = 12
