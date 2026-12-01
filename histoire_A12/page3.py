@@ -16,8 +16,8 @@ def page3(gameState: dict) -> int:
     elif choix == "2":
         gameState["faim"] -= 5
         gameState["vie"] += 20
-        print(f"Tu es maintetant en pleine forme. N'oublie pas de faire des choix pour prendre le tmeps de chercher à manger. Faim : {gameState['faim']}     Vie :{gameState['vie']} ")
-        res = 6
+        print(f"Tu es maintetant en pleine forme. N'oublie pas de faire des choix pour prendre le temps de chercher à manger. Faim : {gameState['faim']}     Vie :{gameState['vie']} ")
+        res = 8
     else:
         print("Choix invalide.")
         res = 3

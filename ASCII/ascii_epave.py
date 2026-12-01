@@ -1,5 +1,4 @@
 import os
-import random
 import sys
 import time
 
@@ -104,7 +103,6 @@ PALMIERS = [
     "..............21................................................12......",
     "..............21................................................12......",
     "...............11..............................................11.......",
-    "........................................................................",
     "........................................................................",
     "........................................................................",
     "........................................................................",
@@ -319,13 +317,12 @@ def ascii_epave(cycles: int = 36, delai: float = 0.09) -> None:
         print(VERSION_SIMPLE)
         return
 
-    print()
-    nb_lignes = len(SCENE) // 2
+    commande_effacer = "cls" if os.name == "nt" else "clear"
     for phase in range(cycles):
+        os.system(commande_effacer)
         lignes = rendre_image(construire_grille(phase))
-        if phase > 0:
-            print(f"\033[{nb_lignes}A", end="")
-        print("\n".join(lignes))
+        print()
+        print("\n".join(lignes), flush=True)
         time.sleep(delai)
     print()
 
