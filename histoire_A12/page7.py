@@ -1,4 +1,5 @@
 from ASCII.ascii_choix_parcours import ascii_choix_parcours
+
 def page7(gameState: dict) -> int:
     res: int = -2
 
@@ -10,14 +11,22 @@ def page7(gameState: dict) -> int:
     if choix == "1":
         if "chaussures" in gameState["inventaire"]:
             print("Tu as choisi de couper par la forêt. Heureusement, tu as des chaussures qui t'ont protégé et tu arrives à rentrer au campement plus rapidement.")
-        elif "chaussures" not in gameState["inventaire"]:
+            res = 9
+        else:
             print("Tu as choisi de couper par la forêt. Malheureusement, tu n'as pas de chaussures, un serpent surgit des buissons et te mord.")
             gameState["vie"] -= 50
             print(f"Vie : {gameState['vie']}     Faim : {gameState['faim']}")
-            res = 9
-        elif choix == "2":
-            res = 10
+            if gameState["vie"] <= 0:
+                res = 11
+            else:
+                res = 9
         gameState["faim"] -= 40
+        
+    elif choix == "2":
+        print("Tu as choisi de rentrer par la plage.")
+        res = 10
+        gameState["faim"] -= 40
+        
     else:
         print("Choix invalide.")
         res = 7
