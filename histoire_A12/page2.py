@@ -1,21 +1,21 @@
 def page2(gameState: dict) -> int:
-    res: int = -2                     # par défaut : cas non prévu
-
-    print("Après avoir recuperé des objets, tu te demande maintenant ce que tu va pouvoir faire des débris en bois de ton ancien bateau.")
-    print("1 - Construire un abri  2 - Faire une canne à peche")
+    res: int = -2
+    print("Après avoir récupéré quelques objets, tu observes les débris de bois de ton ancien bateau. Ils pourraient te servir à aménager un campement.")
+    print("1 - Construire un abri  2 - Fabriquer une canne à pêche")
     choix: str = input("> ")
-    
+
     if choix == "1":
         gameState["inventaire"].append("abri")
-        gameState["faim"]=60
-        print("Tu as maintenant un bel abri, mais tu as perdu de l'énergie.")
+        gameState["faim"] -= 10
+        print("Tu assembles les planches pour construire un abri rudimentaire. Le travail t'épuise, mais tu disposes maintenant d'un endroit où te protéger.")
         res = 4
     elif choix == "2":
-        gameState["inventaire"].append("canne à peche")
-        gameState["faim"]=80
-        print("Tu pourra maintetant te nourrir à ta faim, quand tui prendra le temps d'aller pecher. D'ailleurs tu viens d'en attraper un que tu manges immédiatement.")
+        gameState["inventaire"].append("canne à pêche")
+        gameState["faim"] += 10
+        print("Tu fabriques une canne à pêche de fortune. Tu parviens même à attraper un poisson, que tu manges aussitôt.")
         res = 3
     else:
-        print("Choix invalide.")
-        res = 2  
+        print("Choix invalide. Saisis 1 ou 2.")
+        res = 2
+
     return res
