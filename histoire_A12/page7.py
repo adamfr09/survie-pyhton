@@ -20,11 +20,6 @@ def page7(gameState: dict) -> int:
                 res = 11
             else:
                 res = 9
-<<<<<<< HEAD
-=======
-        elif choix == "2":
-            res = 10
->>>>>>> e02a833c0cd75cce478d238f3c892792c1b3f55e
         gameState["faim"] -= 40
         
     elif choix == "2":
