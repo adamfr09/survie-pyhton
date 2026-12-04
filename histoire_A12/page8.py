@@ -30,7 +30,7 @@ def page8(gameState: dict) -> int:
             print("Choix invalide. Saisis 1 ou 2.")
             res = 8
     else:
-        print("Tu n'as pas de briquet. Impossible d'allumer un feu ce soir ; tu t'installes dans ton abri en attendant le matin.")
+        print("Tu n'as pas de briquet. Impossible d'allumer un feu ce soir ; tu t'installes pour la nuit en attendant le matin.")
         res = 12
 
     return res
