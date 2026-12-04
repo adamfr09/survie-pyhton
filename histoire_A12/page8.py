@@ -1,4 +1,4 @@
-from OUTILS.minijeux import minijeu_feu
+from OUTILS.minijeu_feu import minijeu_feu
 from statut import statut
 
 def page8(gameState: dict) -> int:

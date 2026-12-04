@@ -5,17 +5,15 @@ def page19(gameState: dict) -> int:
     print("1 - Manger la plante")
     print("2 - Ne pas la manger et continuer ton chemin")
 
-    choix: str = ""
-    while choix not in ("1", "2"):
-        choix = input("> ")
-        if choix not in ("1", "2"):
-            print("Choix invalide. Tape 1 ou 2.")
-
+    choix = input("> ")
     if choix == "1":
         res = 20
     elif choix == "2":
         print("Tu laisses la plante derrière toi et avances prudemment.")
         gameState["faim"] -= 10
         res = 21
+    else:
+        print("choix invalide.")
+        res = 19
 
     return res
