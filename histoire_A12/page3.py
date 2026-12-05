@@ -9,15 +9,15 @@ def page3(gameState: dict) -> int:
     choix: str = input("> ")
 
     if choix == "1":
-        gameState["faim"] += 20
+        gameState["energie"] += 20
         if "stock_poissons" not in gameState["inventaire"]:
             gameState["inventaire"].append("stock_poissons")
-        print(f"Tu attrapes plusieurs poissons et en gardes quelques-uns pour plus tard. Faim : {gameState['faim']}. Au loin, tu aperçois un bateau.")
+        print(f"Tu attrapes plusieurs poissons et en gardes quelques-uns pour plus tard. Énergie : {gameState['energie']}. Au loin, tu aperçois un bateau.")
         res = 5
     elif choix == "2":
-        gameState["faim"] -= 5
+        gameState["energie"] -= 5
         gameState["vie"] += 20
-        print(f"Tu prends le temps de te reposer. Tu récupères un peu de forces, mais tu devras bientôt trouver de quoi manger. Faim : {gameState['faim']} | Vie : {gameState['vie']}")
+        print(f"Tu prends le temps de te reposer. Tu récupères un peu de forces, mais tu devras bientôt trouver de quoi manger. Énergie : {gameState['energie']} | Vie : {gameState['vie']}")
         res = 8
     else:
         print("Choix invalide. Saisis 1 ou 2.")
