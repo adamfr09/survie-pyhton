@@ -11,7 +11,7 @@ def page12(gameState: dict) -> int:
     if "abri" in gameState["inventaire"]:
         print("Heureusement, tu as construit un abri. Les planches tremblent sous les rafales, mais elles te protègent de la pluie et du vent.")
         gameState["malade"] = False
-        gameState["faim"] -= 10
+        gameState["energie"] -= 10
         statut(gameState)
         res = 15
     else:
