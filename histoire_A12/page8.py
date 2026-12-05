@@ -17,7 +17,7 @@ def page8(gameState: dict) -> int:
                 if "stock_poissons" in gameState["inventaire"]:
                     gameState["energie"] += 20
                     gameState["inventaire"].remove("stock_poissons")
-                    print("Tu fais cuire les poissons que tu avais gardés. Tu manges à ta énergie et la chaleur du feu te réconforte.")
+                    print("Tu fais cuire les poissons que tu avais gardés. Ce repas te redonne de l'énergie et la chaleur du feu te réconforte.")
                 else:
                     print("Le feu te réchauffe. Tu récupères un peu de forces, même si tu n'as rien à faire cuire.")
             else:
