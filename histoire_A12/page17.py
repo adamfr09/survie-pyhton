@@ -11,7 +11,7 @@ def page17(gameState: dict) -> int:
         gameState["vie"] += 20
     else:
         print("Tu n'as pas la clé. Le coffre reste fermé et tu perds du temps à essayer de l'ouvrir.")
-        gameState["faim"] -= 10
-    print(f"Vie : {gameState['vie']} | Faim : {gameState['faim']}")
-    res = 21
+        gameState["energie"] -= 10
+    print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
+    res = -1 if gameState["energie"] <= 0 or gameState["vie"] <= 0 else 21
     return res
