@@ -8,7 +8,7 @@ def page19(gameState: dict) -> int:
         res = 20
     elif choix == "2":
         print("Tu décides de ne pas prendre de risque et tu reprends ton chemin.")
-        gameState["faim"] -= 10
+        gameState["energie"] -= 10
         res = 21
     else:
         print("Choix invalide. Saisis 1 ou 2.")
