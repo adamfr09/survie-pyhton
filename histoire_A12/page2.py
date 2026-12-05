@@ -6,12 +6,12 @@ def page2(gameState: dict) -> int:
 
     if choix == "1":
         gameState["inventaire"].append("abri")
-        gameState["faim"] -= 10
+        gameState["energie"] -= 10
         print("Tu assembles les planches pour construire un abri rudimentaire. Le travail t'épuise, mais tu disposes maintenant d'un endroit où te protéger.")
         res = 4
     elif choix == "2":
         gameState["inventaire"].append("canne à pêche")
-        gameState["faim"] += 10
+        gameState["energie"] += 10
         print("Tu fabriques une canne à pêche de fortune. Tu parviens même à attraper un poisson, que tu manges aussitôt.")
         res = 3
     else:
