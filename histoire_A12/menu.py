@@ -8,12 +8,12 @@ def menu() -> dict:
 
     gameState: dict = {
         "nom": nom,
-        "faim": 70,
+        "energie": 70,
         "vie": 60,
         "inventaire": [],
         "malade": False,
         "jour": 1,
     }
     print(f"Bienvenue, {nom} ! Après un naufrage, tu échoues sur une île inconnue. Tu es épuisé et tu n'as presque plus de réserves. Il va falloir t'organiser pour survivre.")
-    print(f"Faim : {gameState['faim']} | Vie : {gameState['vie']}")
+    print(f"Énergie : {gameState['energie']} | Vie : {gameState['vie']}")
     return gameState
