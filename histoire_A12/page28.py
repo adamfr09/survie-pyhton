@@ -7,7 +7,7 @@ def page28(gameState: dict) -> int:
             gameState["inventaire"].append("acces_debloque")
     else:
         print("Tu ne disposes pas d'assez d'indices pour comprendre le mécanisme. Tu perds du temps à l'examiner.")
-        gameState["faim"] -= 10
-    print(f"Vie : {gameState['vie']} | Faim : {gameState['faim']}")
-    res = -1 if gameState["faim"] <= 0 else 29
+        gameState["energie"] -= 10
+    print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
+    res = -1 if gameState["energie"] <= 0 else 29
     return res
