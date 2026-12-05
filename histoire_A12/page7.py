@@ -15,12 +15,12 @@ def page7(gameState: dict) -> int:
         else:
             print("Sans chaussures, tu avances difficilement. Un serpent surgit des buissons et te mord. Tu parviens tout de même à rejoindre le campement.")
             gameState["vie"] -= 50
-            print(f"Vie : {gameState['vie']} | Faim : {gameState['faim']}")
+            print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
             res = 11 if gameState["vie"] <= 0 else 9
-        gameState["faim"] -= 40
+        gameState["energie"] -= 40
     elif choix == "2":
         print("Tu suis le rivage. Le trajet est plus long, mais tu évites les dangers de la forêt.")
-        gameState["faim"] -= 40
+        gameState["energie"] -= 40
         res = 10
     else:
         print("Choix invalide. Saisis 1 ou 2.")
