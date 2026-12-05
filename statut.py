@@ -1,6 +1,6 @@
-def statut(gameState: dict) -> str:
+def statut(gameState: dict) -> None:
 	print("=== Statistiques du joueur ===")
-	print(f"Faim : {gameState['faim']}")
+	print(f"Énergie : {gameState['energie']}")
 	print(f"Vie : {gameState['vie']}")
 	print("Inventaire :")
 

@@ -1,20 +1,13 @@
 def page27(gameState: dict) -> int:
     res: int = -2
-
-    print("Arrivé au sommet du cap, tu repères un emplacement dégagé face à la mer.")
-
+    print("Arrivé au sommet du cap, tu repères un endroit dégagé face à la mer.")
     if "briquet" in gameState["inventaire"] or "fusée de détresse" in gameState["inventaire"]:
-        print("Tu prépares ton matériel de signalisation en surveillant la direction du vent.")
+        print("Tu prépares un emplacement visible pour envoyer un signal dès que les conditions seront favorables.")
         if "signal_pret" not in gameState["inventaire"]:
             gameState["inventaire"].append("signal_pret")
     else:
-        print("Dommage, tu n'as ni briquet ni fusée de détresse pour préparer un signal lumineux ou de fumée.")
-
-    gameState["faim"] -= 10
-    print(f"Vie : {gameState['vie']} | Faim : {gameState['faim']}")
-    if gameState["faim"] <= 0:
-        res = -1
-    else:
-        res = 29
-
+        print("Tu n'as ni briquet ni fusée de détresse. Tu ne peux pas préparer de signal lumineux ou de fumée.")
+    gameState["energie"] -= 10
+    print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
+    res = -1 if gameState["energie"] <= 0 else 29
     return res

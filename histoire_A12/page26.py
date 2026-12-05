@@ -19,11 +19,11 @@ def page26(gameState: dict) -> int:
             res = 30
         else:
             print("Dommage, tu n'as pas de couteau pour tailler et ajuster proprement les pièces.")
-            gameState["faim"] -= 10
+            gameState["energie"] -= 10
             res = 31
     elif choix == "2":
         print("Tu essaies de monter l'embarcation à la force des mains dans le courant.")
-        gameState["faim"] -= 15
+        gameState["energie"] -= 15
         res = 31
 
     return res

@@ -1,8 +1,6 @@
 def page11(gameState: dict) -> int:
     res: int = -2
-
-    print("Sans chaussures, la morsure du serpent te paralyse rapidement.")
-    print("Seul au milieu des ronces à la tombée de la nuit, tu perds connaissance...")
+    print("La morsure du serpent t'affaiblit rapidement. Tu ne parviens pas à rejoindre le campement.")
+    print("À la tombée de la nuit, tu perds connaissance, loin de tout abri.")
     res = -1
-
     return res

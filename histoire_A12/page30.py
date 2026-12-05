@@ -14,9 +14,9 @@ def page30(gameState: dict) -> int:
     if "radeau_pret" not in gameState["inventaire"]:
         gameState["inventaire"].append("radeau_pret")
 
-    gameState["faim"] -= 10
-    print(f"Vie : {gameState['vie']} | Faim : {gameState['faim']}")
-    if gameState["faim"] <= 0:
+    gameState["energie"] -= 10
+    print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
+    if gameState["energie"] <= 0:
         res = -1
     else:
         res = 32

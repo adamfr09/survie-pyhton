@@ -4,15 +4,15 @@ from OUTILS.enigme_plante import enigme_plante
 
 def page16(gameState: dict) -> int:
     res: int = -2
-
     ascii_plante()
-    print("Sous les grands arbres, tu repères une plante aux fleurs violettes.")
-    print("Tu ne sais pas si elle est comestible ou mortellement toxique.")
+    print("Sous les grands arbres, tu remarques une plante aux fleurs violettes.")
+    print("Tu ne connais pas cette espèce et tu ignores si elle peut être dangereuse.")
+    print("Tu prends le temps de l'observer, sans la toucher ni la goûter.")
     if enigme_plante(gameState):
-        print("Ton analyse est juste : tu reconnais une plante médicinale !")
+        print("Tu penses avoir reconnu une plante médicinale. Tu gardes cette hypothèse en tête.")
         if "plante_sûre" not in gameState["inventaire"]:
             gameState["inventaire"].append("plante_sûre")
     else:
-        print("Tu n'es pas sûr de ton analyse... le doute persiste.")
+        print("Tu préfères ne pas prendre de risque. Tu n'es pas certain de l'identification.")
     res = 19
     return res
