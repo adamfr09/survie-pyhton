@@ -17,7 +17,7 @@ def page18(gameState: dict) -> int:
             res = 22
         else:
             print("Sans outil pour couper les lianes, tu ne peux pas entrer. Tu rebrousses chemin.")
-            gameState["faim"] -= 10
+            gameState["energie"] -= 10
             res = 21
     else:
         print("Depuis le poste, tu observes les courants et les reliefs. Tu notes quelques repères utiles.")
