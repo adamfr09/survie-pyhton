@@ -10,7 +10,7 @@ def page17(gameState: dict) -> int:
             gameState["inventaire"].append("kit_soin")
         gameState["vie"] += 20
     else:
-        print("Tu n'as pas la clé. Le coffre reste fermé et tu perds du temps à essayer de l'ouvrir.")
+        print("Dommage, tu n'as pas trouvé la clé qui permet d'ouvrir ce coffre. Il reste verrouillé : tu ne peux pas récupérer son contenu.")
         gameState["energie"] -= 10
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
     res = -1 if gameState["energie"] <= 0 or gameState["vie"] <= 0 else 21
