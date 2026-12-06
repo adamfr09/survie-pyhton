@@ -16,7 +16,7 @@ def page18(gameState: dict) -> int:
                 gameState["inventaire"].append("cordes_solides")
             res = 22
         else:
-            print("Sans outil pour couper les lianes, tu ne peux pas entrer. Tu rebrousses chemin.")
+            print("Dommage, tu n'as pas de couteau pour couper les lianes. Le poste reste inaccessible et tu repars sans les cordes.")
             gameState["energie"] -= 10
             res = 21
     else:
@@ -24,5 +24,4 @@ def page18(gameState: dict) -> int:
         if "indice_relief" not in gameState["inventaire"]:
             gameState["inventaire"].append("indice_relief")
         res = 22
-
     return res
