@@ -172,19 +172,10 @@ def rendre_image(grille: list) -> list:
 
 
 def ascii_tempete(cycles: int = 36, delai: float = 0.08) -> None:
-    """Affiche la scène animée de tempête."""
-    if not couleurs_disponibles():
-        print(VERSION_SIMPLE)
-        return
-
-    commande_effacer = "cls" if os.name == "nt" else "clear"
-    for phase in range(cycles):
-        os.system(commande_effacer)
-        lignes = rendre_image(construire_grille(phase))
-        print()
-        print("\n".join(lignes), flush=True)
-        time.sleep(delai)
-    print()
+    """Affiche une scène de tempête sans effacer le texte déjà présent."""
+    # Une scène fixe évite d'utiliser cls/clear, qui supprimait l'historique
+    # des choix et de leurs conséquences affichés plus tôt dans le terminal.
+    print(VERSION_SIMPLE)
 
 
 if __name__ == "__main__":
