@@ -5,7 +5,7 @@ def page20(gameState: dict) -> int:
         gameState["malade"] = False
         gameState["vie"] += 25
     else:
-        print("Tu ne reconnais pas correctement la plante. Dans cette aventure, elle se révèle toxique et te rend malade.")
+        print("Dommage, tu as fait le mauvais choix. La plante se révèle toxique dans cette aventure et ton état s'aggrave.")
         gameState["vie"] -= 35
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
     if gameState["vie"] <= 0:
