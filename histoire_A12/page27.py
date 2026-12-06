@@ -6,7 +6,7 @@ def page27(gameState: dict) -> int:
         if "signal_pret" not in gameState["inventaire"]:
             gameState["inventaire"].append("signal_pret")
     else:
-        print("Tu n'as ni briquet ni fusée de détresse. Tu ne peux pas préparer de signal lumineux ou de fumée.")
+        print("Dommage, tu n'as ni briquet ni fusée de détresse. Tu ne peux pas préparer de signal lumineux ou de fumée ; il faudra envisager une autre façon de quitter l'île.")
     gameState["energie"] -= 10
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
     res = -1 if gameState["energie"] <= 0 else 29
