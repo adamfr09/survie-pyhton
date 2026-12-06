@@ -6,13 +6,13 @@ def page23(gameState: dict) -> int:
 
     if gameState.get("malade", False):
         if "kit_soin" in gameState["inventaire"]:
-            print("La fièvre t'empêche de dormir. Tu ouvres le nécessaire de premiers secours et utilises le matériel adapté pour soigner tes blessures et limiter l'infection.")
+            print("Heureusement, tu as trouvé le kit de soin dans le coffre. Tu l'utilises pour te soigner avant que la nuit ne passe.")
             gameState["inventaire"].remove("kit_soin")
             gameState["malade"] = False
             gameState["vie"] += 20
-            print("Grâce au kit, ton état s'améliore nettement. Tu peux enfin te reposer.")
+            print("Le traitement fonctionne : ta fièvre diminue et tu récupères des forces.")
         else:
-            print("Sans traitement, la maladie t'affaiblit pendant la nuit.")
+            print("Dommage, tu n'as pas trouvé le kit de soin qui se trouvait sur l'île. Sans traitement, la maladie t'affaiblit pendant la nuit.")
             gameState["vie"] -= 20
 
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
@@ -21,5 +21,4 @@ def page23(gameState: dict) -> int:
     else:
         gameState["jour"] = 3
         res = 24
-
     return res
