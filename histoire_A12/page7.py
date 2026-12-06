@@ -6,24 +6,24 @@ def page7(gameState: dict) -> int:
     print("Après avoir marché un long moment, tu réalises que tu t'es perdu. Pour rejoindre le campement, tu peux traverser la forêt ou longer la plage.")
     ascii_choix_parcours()
     print("1 - Traverser la forêt  2 - Longer la plage")
-    choix: str = input("> ")
-
+    choix: str = ""
+    while choix not in ("1", "2"):
+        choix = input("> ")
+        if choix not in ("1", "2"):
+            print("Choix invalide. Saisis 1 ou 2.")
     if choix == "1":
         if "chaussures" in gameState["inventaire"]:
-            print("Tes chaussures te protègent des pierres et des épines. Tu retrouves plus rapidement le chemin du campement.")
-            res = 9
+            print("Tes chaussures te protègent des pierres et des épines. Tu rejoins le campement sans te blesser.")
         else:
-            print("Sans chaussures, tu avances difficilement. Un serpent surgit des buissons et te mord. Tu parviens tout de même à rejoindre le campement.")
+            print("Dommage, tu n'as pas de chaussures. Le passage dans la forêt te blesse et te fait perdre beaucoup de vie.")
             gameState["vie"] -= 50
-            print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
-            res = 11 if gameState["vie"] <= 0 else 9
         gameState["energie"] -= 40
-    elif choix == "2":
-        print("Tu suis le rivage. Le trajet est plus long, mais tu évites les dangers de la forêt.")
+        res = 11 if gameState["vie"] <= 0 else 9
+    else:
+        print("Tu longes la plage. Le trajet est plus long et te coûte de l'énergie, mais tu évites les blessures et les dangers de la forêt.")
         gameState["energie"] -= 40
         res = 10
-    else:
-        print("Choix invalide. Saisis 1 ou 2.")
-        res = 7
-
+    print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
+    if gameState["vie"] <= 0 or gameState["energie"] <= 0:
+        res = -1
     return res
