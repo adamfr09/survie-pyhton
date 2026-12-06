@@ -6,21 +6,21 @@ def page3(gameState: dict) -> int:
     ascii_peche_plage()
     print("L'après-midi s'étire. Préfères-tu pêcher pour constituer quelques réserves ou te reposer afin de reprendre des forces ?")
     print("1 - Pêcher  2 - Se reposer")
-    choix: str = input("> ")
-
+    choix: str = ""
+    while choix not in ("1", "2"):
+        choix = input("> ")
+        if choix not in ("1", "2"):
+            print("Choix invalide. Saisis 1 ou 2.")
     if choix == "1":
         gameState["energie"] += 20
         if "stock_poissons" not in gameState["inventaire"]:
             gameState["inventaire"].append("stock_poissons")
-        print(f"Tu attrapes plusieurs poissons et en gardes quelques-uns pour plus tard. Énergie : {gameState['energie']}. Au loin, tu aperçois un bateau.")
+        print("Tu attrapes plusieurs poissons et en gardes pour plus tard. Tu récupères de l'énergie et disposeras d'un repas pour la nuit si tu parviens à allumer un feu.")
         res = 5
-    elif choix == "2":
+    else:
         gameState["energie"] -= 5
         gameState["vie"] += 20
-        print(f"Tu prends le temps de te reposer. Tu récupères un peu de forces, mais tu devras bientôt trouver de quoi manger. Énergie : {gameState['energie']} | Vie : {gameState['vie']}")
+        print("Tu te reposes et récupères des points de vie, mais tu ne constitues aucune réserve de nourriture.")
         res = 8
-    else:
-        print("Choix invalide. Saisis 1 ou 2.")
-        res = 3
-
+    print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
     return res
