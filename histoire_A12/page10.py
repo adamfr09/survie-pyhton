@@ -1,3 +1,5 @@
+from mort import mort
+
 from ASCII.ascii_ile_pointe import ascii_ile_pointe
 def page10(gameState: dict) -> int:
     res: int = -2
@@ -11,4 +13,5 @@ def page10(gameState: dict) -> int:
     print("La nuit approche : tu retournes au campement.")
     res = 8
 
+    mort()
     return res

@@ -1,3 +1,5 @@
+from mort import mort
+
 from ASCII.ascii_bateau_loin import ascii_bateau_loin
 def page5(gameState: dict) -> int:
     res: int = -2
@@ -20,4 +22,5 @@ def page5(gameState: dict) -> int:
         print("Malheureusement, tu n'as aucun moyen de signaler ta position, car tu n'a pas trouvé de fusée de détresse.Tu dois continuer à survivre.")
         res = 8
 
+    mort()
     return res

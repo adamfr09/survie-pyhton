@@ -1,3 +1,5 @@
+from mort import mort
+
 def page33(gameState: dict) -> int:
     res: int = -2
 
@@ -12,4 +14,5 @@ def page33(gameState: dict) -> int:
         gameState["jour"] = 4
         res = 35
 
+    mort()
     return res

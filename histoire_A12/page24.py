@@ -1,3 +1,5 @@
+from mort import mort
+
 def page24(gameState: dict) -> int:
     res: int = -2
 
@@ -17,4 +19,5 @@ def page24(gameState: dict) -> int:
     elif choix == "2":
         res = 26
 
+    mort()
     return res

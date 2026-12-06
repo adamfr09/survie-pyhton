@@ -1,5 +1,6 @@
 from ASCII.ascii_epave import ascii_epave
 from ASCII.ascii_plage_choix import ascii_plage_choix
+from mort import mort
 def page1(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
     ascii_epave()
@@ -23,5 +24,5 @@ def page1(gameState: dict) -> int:
     else:
         print("Choix invalide.")
         res = 1                  # on reste sur cette page
-
+    mort()
     return res

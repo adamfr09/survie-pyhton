@@ -1,3 +1,5 @@
+from mort import mort
+
 def page18(gameState: dict) -> int:
     res: int = -2
 
@@ -28,4 +30,5 @@ def page18(gameState: dict) -> int:
             gameState["inventaire"].append("indice_relief")
         res = 22
 
+    mort()
     return res

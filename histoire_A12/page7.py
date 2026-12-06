@@ -1,3 +1,5 @@
+from mort import mort
+
 from ASCII.ascii_choix_parcours import ascii_choix_parcours
 
 def page7(gameState: dict) -> int:
@@ -31,4 +33,5 @@ def page7(gameState: dict) -> int:
         print("Choix invalide.")
         res = 7
 
+    mort()
     return res

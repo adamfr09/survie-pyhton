@@ -1,3 +1,5 @@
+from mort import mort
+
 from ASCII.ascii_plante import ascii_plante
 from OUTILS.enigme_plante import enigme_plante
 
@@ -15,4 +17,5 @@ def page16(gameState: dict) -> int:
     else:
         print("Tu n'es pas sûr de ton analyse... le doute persiste.")
     res = 19
+    mort()
     return res

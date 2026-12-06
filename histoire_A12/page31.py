@@ -1,3 +1,5 @@
+from mort import mort
+
 def page31(gameState: dict) -> int:
     res: int = -2
 
@@ -13,4 +15,5 @@ def page31(gameState: dict) -> int:
             gameState["inventaire"].append("radeau_fragile")
         res = 32
 
+    mort()
     return res

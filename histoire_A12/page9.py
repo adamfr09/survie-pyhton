@@ -1,3 +1,5 @@
+from mort import mort
+
 from ASCII.ascii_clairiere import ascii_clairiere
 
 
@@ -13,4 +15,5 @@ def page9(gameState: dict) -> int:
     print("Le soleil décline : tu rentres vers la plage pour la nuit.")
     res = 8
 
+    mort()
     return res

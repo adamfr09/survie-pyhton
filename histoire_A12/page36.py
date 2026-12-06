@@ -1,3 +1,5 @@
+from mort import mort
+
 def page36(gameState: dict) -> int:
     res: int = -2
 
@@ -18,4 +20,5 @@ def page36(gameState: dict) -> int:
         print("Dommage, tu n'as pas de fusée de détresse ni de préparation complète avec briquet : le signal reste trop faible.")
         res = 38
 
+    mort()
     return res

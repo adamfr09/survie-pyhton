@@ -1,3 +1,5 @@
+from mort import mort
+
 from ASCII.ascii_tempete import ascii_tempete
 from statut import statut
 
@@ -27,4 +29,5 @@ def page12(gameState: dict) -> int:
         else:
             res = 13
 
+    mort()
     return res

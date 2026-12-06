@@ -1,3 +1,5 @@
+from mort import mort
+
 def page15(gameState: dict) -> int:
     res: int = -2
 
@@ -16,4 +18,5 @@ def page15(gameState: dict) -> int:
         print("Choix invalide.")
         res = 15
 
+    mort()
     return res

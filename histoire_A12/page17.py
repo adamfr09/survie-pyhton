@@ -1,3 +1,5 @@
+from mort import mort
+
 def page17(gameState: dict) -> int:
     res: int = -2
 
@@ -17,4 +19,5 @@ def page17(gameState: dict) -> int:
         print(f"Vie : {gameState['vie']} | Faim : {gameState['faim']}")
         res = 21
 
+    mort()
     return res

@@ -1,3 +1,5 @@
+from mort import mort
+
 def page35(gameState: dict) -> int:
     res: int = -2
 
@@ -34,4 +36,5 @@ def page35(gameState: dict) -> int:
             print("Dommage, tu n'as pas assemblé de radeau pour tenter la traversée.")
             res = 35
 
+    mort()
     return res
