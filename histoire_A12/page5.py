@@ -7,19 +7,17 @@ def page5(gameState: dict) -> int:
     if "fusée de détresse" in gameState["inventaire"]:
         print("Le bateau est très loin. Tu pourrais tenter d'attirer son attention avec ta fusée de détresse.")
         print("1 - Utiliser la fusée  2 - La conserver")
-        choix: str = input("> ")
+        choix: str = ""
+        while choix not in ("1", "2"):
+            choix = input("> ")
+            if choix not in ("1", "2"):
+                print("Choix invalide. Saisis 1 ou 2.")
         if choix == "1":
-            print("Tu lances la fusée, mais le bateau ne semble pas l'avoir remarquée. Tu as perdu ton seul signal de détresse. Il faudra trouver une autre solution.")
+            print("Tu lances la fusée, mais le bateau ne semble pas l'avoir remarquée. Tu as perdu ton seul signal de détresse ; il faudra trouver un autre moyen d'être secouru.")
             gameState["inventaire"].remove("fusée de détresse")
-            res = 8
-        elif choix == "2":
-            print("Tu préfères conserver la fusée pour une occasion plus favorable. Le bateau disparaît peu à peu à l'horizon.")
-            res = 8
         else:
-            print("Choix invalide. Saisis 1 ou 2.")
-            res = 5
+            print("Tu conserves ta fusée pour une occasion plus favorable. Le bateau disparaît à l'horizon, mais tu gardes ton moyen de signalisation.")
     else:
-        print("Tu n'as pas trouvé de fusée de détresse. Le bateau s'éloigne sans te voir. Tu dois continuer à survivre.")
-        res = 8
-
+        print("Dommage, tu n'as pas récupéré de fusée de détresse. Le bateau s'éloigne sans te voir ; tu devras compter sur une autre solution.")
+    res = 8
     return res
