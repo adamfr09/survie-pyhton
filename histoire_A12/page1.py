@@ -8,18 +8,16 @@ def page1(gameState: dict) -> int:
     ascii_plage_choix()
     print(f"{gameState['nom']}, tu te retrouves au milieu de la plage, entouré de débris. Le naufrage vient de se produire. Tu dois agir rapidement pour préparer ta survie.")
     print("1 - Fouiller les bagages  2 - Fouiller les affaires des victimes")
-    choix: str = input("> ")
-
+    choix: str = ""
+    while choix not in ("1", "2"):
+        choix = input("> ")
+        if choix not in ("1", "2"):
+            print("Choix invalide. Saisis 1 ou 2.")
     if choix == "1":
         gameState["inventaire"].extend(["fusée de détresse", "boîtes de conserve", "chaussures"])
-        print("Tu fouilles plusieurs sacs. Tu récupères des boîtes de conserve, une paire de chaussures et une fusée de détresse. Ces objets pourraient t'être utiles.")
-        res = 2
-    elif choix == "2":
-        gameState["inventaire"].extend(["couteau", "clé secrète", "briquet"])
-        print("Tu récupères un couteau, un briquet dont tu ignores s'il fonctionne encore et une mystérieuse clé trouvée dans une poche. Tu les ranges soigneusement.")
-        res = 2
+        print("Tu récupères des provisions, des chaussures et une fusée de détresse. Tu disposes d'un moyen de signaler ta présence, mais pas des outils trouvés dans les autres affaires.")
     else:
-        print("Choix invalide. Saisis 1 ou 2.")
-        res = 1
-
+        gameState["inventaire"].extend(["couteau", "clé secrète", "briquet"])
+        print("Tu récupères un couteau, un briquet dont tu ignores s'il fonctionne encore et une mystérieuse clé. Tu disposes d'outils utiles, mais tu n'as pas récupéré de provisions ni de fusée de détresse.")
+    res = 2
     return res
