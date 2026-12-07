@@ -15,10 +15,10 @@ def page28(gameState: dict) -> int:
     res = -1 if gameState["energie"] <= 0 else 29
 =======
         print("Dommage, tu n'as pas relevé assez d'indices sur l'île pour comprendre le mécanisme du premier coup.")
-        gameState["faim"] -= 10
+        gameState["energie"] -= 10
 
-    print(f"Vie : {gameState['vie']} | Faim : {gameState['faim']}")
-    if gameState["faim"] <= 0:
+    print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
+    if gameState["energie"] <= 0:
         res = -1
     else:
         res = 29
