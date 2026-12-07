@@ -42,6 +42,8 @@ def verifier_dossier(dossier: str) -> None:
     if not os.path.isdir(chemin):
         erreur(f"Dossier '{dossier}' introuvable.\n"
                f"Il doit être dans le même dossier que moteur.py.")
+    if not os.path.isfile(os.path.join(chemin, "menu.py")):
+        erreur(f"Le dossier '{dossier}' ne contient pas de menu.py.")
     if not lister_pages(dossier):
         erreur(f"Aucun fichier pageX.py trouvé dans le dossier '{dossier}'.")
 
@@ -224,6 +226,6 @@ def jouer(dossier: str) -> None:
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         erreur("Indiquez le dossier de l'histoire à charger.\n"
-               "Exemple : python moteur.py histoire_A12")
+               "Exemple : python moteur.py histoire_E14")
     else:
         jouer(sys.argv[1].rstrip("/\\"))   # tolère "histoire_A12/"
