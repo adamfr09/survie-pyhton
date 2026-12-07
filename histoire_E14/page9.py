@@ -13,5 +13,6 @@ def page9(gameState: dict) -> int:
     print("Le soleil décline : tu rentres vers la plage pour la nuit.")
     res = 8
 
-    mort(gameState)
+    if mort(gameState) == -1:
+        res = -1
     return res
