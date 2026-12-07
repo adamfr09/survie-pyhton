@@ -1,4 +1,3 @@
-from mort import mort
 from ASCII.ascii_plante import ascii_plante
 from OUTILS.enigme_plante import enigme_plante
 
@@ -16,8 +15,4 @@ def page16(gameState: dict) -> int:
     else:
         print("Tu préfères ne pas prendre de risque. Tu n'es pas certain de l'identification.")
     res = 19
-<<<<<<< HEAD:histoire_A12/page16.py
-=======
-    mort(gameState)
->>>>>>> origin/main:histoire_E14/page16.py
     return res
