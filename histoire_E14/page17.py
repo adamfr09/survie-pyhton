@@ -19,8 +19,8 @@ def page17(gameState: dict) -> int:
     res = -1 if gameState["energie"] <= 0 or gameState["vie"] <= 0 else 21
 =======
         print("Dommage, tu n'as pas trouvé la clé secrète : le coffre reste verrouillé et tu perds du temps.")
-        gameState["faim"] -= 10
-        print(f"Vie : {gameState['vie']} | Faim : {gameState['faim']}")
+        gameState["energie"] -= 10
+        print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
         res = 21
 
     mort(gameState)
