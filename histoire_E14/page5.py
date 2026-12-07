@@ -22,5 +22,5 @@ def page5(gameState: dict) -> int:
         print("Malheureusement, tu n'as aucun moyen de signaler ta position, car tu n'a pas trouvé de fusée de détresse.Tu dois continuer à survivre.")
         res = 8
 
-    mort()
+    mort(gameState)
     return res

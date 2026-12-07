@@ -15,5 +15,5 @@ def page31(gameState: dict) -> int:
             gameState["inventaire"].append("radeau_fragile")
         res = 32
 
-    mort()
+    mort(gameState)
     return res

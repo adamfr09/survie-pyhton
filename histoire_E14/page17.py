@@ -19,5 +19,5 @@ def page17(gameState: dict) -> int:
         print(f"Vie : {gameState['vie']} | Faim : {gameState['faim']}")
         res = 21
 
-    mort()
+    mort(gameState)
     return res

@@ -28,5 +28,5 @@ def page26(gameState: dict) -> int:
         gameState["faim"] -= 15
         res = 31
 
-    mort()
+    mort(gameState)
     return res

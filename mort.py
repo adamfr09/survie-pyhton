@@ -7,5 +7,7 @@ def mort(gameState : dict) -> str:
     elif gameState["faim"] <= 0:
         print(f"Faim : {gameState['faim']}")
         print("Tu es mort de faim. La partie est terminée.")
-        res = -1    
+        res = -1
+    else:
+        res=0
     return res   

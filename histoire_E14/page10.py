@@ -13,5 +13,5 @@ def page10(gameState: dict) -> int:
     print("La nuit approche : tu retournes au campement.")
     res = 8
 
-    mort()
+    mort(gameState)
     return res

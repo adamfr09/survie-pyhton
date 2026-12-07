@@ -19,5 +19,5 @@ def page27(gameState: dict) -> int:
     else:
         res = 29
 
-    mort()
+    mort(gameState)
     return res

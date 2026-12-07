@@ -20,5 +20,5 @@ def page36(gameState: dict) -> int:
         print("Dommage, tu n'as pas de fusée de détresse ni de préparation complète avec briquet : le signal reste trop faible.")
         res = 38
 
-    mort()
+    mort(gameState)
     return res

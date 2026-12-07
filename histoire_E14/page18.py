@@ -30,5 +30,5 @@ def page18(gameState: dict) -> int:
             gameState["inventaire"].append("indice_relief")
         res = 22
 
-    mort()
+    mort(gameState)
     return res

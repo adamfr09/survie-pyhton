@@ -16,5 +16,5 @@ def page16(gameState: dict) -> int:
     else:
         print("Tu n'es pas sûr de ton analyse... le doute persiste.")
     res = 19
-    mort()
+    mort(gameState)
     return res

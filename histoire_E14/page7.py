@@ -32,5 +32,5 @@ def page7(gameState: dict) -> int:
         print("Choix invalide.")
         res = 7
 
-    mort()
+    mort(gameState)
     return res

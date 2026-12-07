@@ -7,5 +7,5 @@ def page11(gameState: dict) -> int:
     print("Seul au milieu des ronces à la tombée de la nuit, tu perds connaissance...")
     res = -1
 
-    mort()
+    mort(gameState)
     return res

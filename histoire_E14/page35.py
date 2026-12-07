@@ -36,5 +36,5 @@ def page35(gameState: dict) -> int:
             print("Dommage, tu n'as pas assemblé de radeau pour tenter la traversée.")
             res = 35
 
-    mort()
+    mort(gameState)
     return res

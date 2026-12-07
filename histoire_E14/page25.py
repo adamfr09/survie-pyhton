@@ -29,5 +29,5 @@ def page25(gameState: dict) -> int:
         elif choix == "2":
             res = 28
 
-    mort()
+    mort(gameState)
     return res

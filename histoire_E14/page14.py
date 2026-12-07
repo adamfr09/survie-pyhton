@@ -8,5 +8,5 @@ def page14(gameState: dict) -> int:
     gameState["vie"] = 0
     res = -1
 
-    mort()
+    mort(gameState)
     return res
