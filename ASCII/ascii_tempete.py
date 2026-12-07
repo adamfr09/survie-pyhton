@@ -101,10 +101,33 @@ def rendre_image(grille: list) -> list:
     return lignes
 
 
+def rendre_ascii(grille: list) -> list:
+    """Convertit la grille en caractères lisibles quand les couleurs ne sont pas disponibles."""
+    symboles = (" ", "#", "~", "=", "/", "*", "@")
+    lignes = []
+    for y in range(0, len(grille), 2):
+        ligne = ""
+        for x in range(len(grille[0])):
+            haut = symboles[grille[y][x]]
+            bas = symboles[grille[y + 1][x]]
+            # Deux niveaux de dessin sont regroupés en un caractère visible.
+            if haut == bas:
+                ligne += haut
+            elif haut == " ":
+                ligne += bas
+            else:
+                ligne += haut
+        lignes.append(ligne.rstrip())
+    return lignes
+
+
 def ascii_tempete(cycles: int = 36, delai: float = 0.08) -> None:
     """Anime la tempête en réécrivant uniquement sa zone, sans effacer l'historique."""
     if not couleurs_disponibles():
-        print(VERSION_SIMPLE)
+        # Certains panneaux de sortie (IDE, consoles intégrées) ne gèrent pas ANSI.
+        # On affiche alors la même scène avec des symboles, jamais les chiffres de la grille.
+        print("\\n".join(rendre_ascii(construire_grille(5))))
+        print()
         return
 
     hauteur = len(FOND) // 2
