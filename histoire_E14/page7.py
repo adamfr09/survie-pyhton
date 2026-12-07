@@ -1,36 +1,30 @@
 from mort import mort
 from ASCII.ascii_choix_parcours import ascii_choix_parcours
 
+
 def page7(gameState: dict) -> int:
     res: int = -2
-
-    print("Tu as beaucoup marché et tu t'es perdue. Soit tu coupes par la forêt pour rentrer au campement, soit tu rentres par la plage.")
-    print("1 - Forêt  2 - Plage")
+    print("Après avoir marché un long moment, tu réalises que tu t'es perdu. Pour rejoindre le campement, tu peux traverser la forêt ou longer la plage.")
     ascii_choix_parcours()
-    choix: str = input("> ")
-    
+    print("1 - Traverser la forêt  2 - Longer la plage")
+    choix: str = ""
+    while choix not in ("1", "2"):
+        choix = input("> ")
+        if choix not in ("1", "2"):
+            print("Choix invalide. Saisis 1 ou 2.")
     if choix == "1":
         if "chaussures" in gameState["inventaire"]:
-            print("Tu as choisi de couper par la forêt. Heureusement, tu as des chaussures qui t'ont protégé et tu arrives à rentrer au campement plus rapidement.")
-            res = 9
+            print("Tes chaussures te protègent des pierres et des épines. Tu rejoins le campement sans te blesser.")
         else:
-            print("Tu as choisi de couper par la forêt. Malheureusement, tu n'as pas de chaussures, un serpent surgit des buissons et te mord.")
+            print("Dommage, tu n'as pas de chaussures. Le passage dans la forêt te blesse et te fait perdre beaucoup de vie.")
             gameState["vie"] -= 50
-            print(f"Vie : {gameState['vie']}     Faim : {gameState['faim']}")
-            if gameState["vie"] <= 0:
-                res = 11
-            else:
-                res = 9
-        gameState["faim"] -= 40
-        
-    elif choix == "2":
-        print("Tu as choisi de rentrer par la plage.")
-        res = 10
-        gameState["faim"] -= 40
-        
+        gameState["energie"] -= 40
+        res = 11 if gameState["vie"] <= 0 else 9
     else:
-        print("Choix invalide.")
-        res = 7
-
-    mort(gameState)
+        print("Tu longes la plage. Le trajet est plus long et te coûte de l'énergie, mais tu évites les blessures et les dangers de la forêt.")
+        gameState["energie"] -= 40
+        res = 10
+    print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
+    if gameState["vie"] <= 0 or gameState["energie"] <= 0:
+        res = -1
     return res

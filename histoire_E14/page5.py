@@ -3,24 +3,21 @@ from ASCII.ascii_bateau_loin import ascii_bateau_loin
 
 def page5(gameState: dict) -> int:
     res: int = -2
-                         
+    ascii_bateau_loin()
     if "fusée de détresse" in gameState["inventaire"]:
-        print("Le bateau est très loin, mais il pourrait bien te sauver. Veux tu utiliser la fusée de détresse pour signaler ta position?")
-        print("1 - Oui  2 - Non")
-        choix: str = input("> ")
+        print("Le bateau est très loin. Tu pourrais tenter d'attirer son attention avec ta fusée de détresse.")
+        print("1 - Utiliser la fusée  2 - La conserver")
+        choix: str = ""
+        while choix not in ("1", "2"):
+            choix = input("> ")
+            if choix not in ("1", "2"):
+                print("Choix invalide. Saisis 1 ou 2.")
         if choix == "1":
-            print("Tu as utilisé la fusée de détresse. Mais le bateau est trop loin et ne te voit pas. Tu as perdu ta fusée de détresse. Tu dois maintenant trouver un autre moyen de survie.")
+            print("Tu lances la fusée, mais le bateau ne semble pas l'avoir remarquée. Tu as perdu ton seul signal de détresse ; il faudra trouver un autre moyen d'être secouru.")
             gameState["inventaire"].remove("fusée de détresse")
-            res = 8
-        elif choix == "2":
-            print("Tu as choisi de ne pas utiliser la fusée de détresse. Tu dois continuer à survivre.")
-            res = 8
         else:
-            print("Choix invalide.")
-            res = 5
-    elif "fusée de détresse" not in gameState["inventaire"]:
-        print("Malheureusement, tu n'as aucun moyen de signaler ta position, car tu n'a pas trouvé de fusée de détresse.Tu dois continuer à survivre.")
-        res = 8
-
-    mort(gameState)
+            print("Tu conserves ta fusée pour une occasion plus favorable. Le bateau disparaît à l'horizon, mais tu gardes ton moyen de signalisation.")
+    else:
+        print("Dommage, tu n'as pas récupéré de fusée de détresse. Le bateau s'éloigne sans te voir ; tu devras compter sur une autre solution.")
+    res = 8
     return res
