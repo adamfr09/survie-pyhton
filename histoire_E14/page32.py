@@ -1,5 +1,3 @@
-from mort import mort
-
 def page32(gameState: dict) -> int:
     res: int = -2
     print("La nuit tombe sur le littoral. Ton embarcation repose près du rivage pour demain.")
@@ -11,9 +9,4 @@ def page32(gameState: dict) -> int:
         res = -1
     else:
         res = 34
-<<<<<<< HEAD:histoire_A12/page32.py
-=======
-
-    mort(gameState)
->>>>>>> origin/main:histoire_E14/page32.py
     return res
