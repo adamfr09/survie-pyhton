@@ -1,5 +1,3 @@
-from mort import mort
-
 def page35(gameState: dict) -> int:
     res: int = -2
     print("=== JOUR 4 — LE DÉNOUEMENT ===")
@@ -8,7 +6,7 @@ def page35(gameState: dict) -> int:
     print("2 - Prendre la mer sur ton embarcation")
     choix: str = ""
     while choix not in ("1", "2"):
-        choix = input("> ")
+        choix = input("> ").strip()
         if choix not in ("1", "2"):
             print("Choix invalide. Saisis 1 ou 2.")
     if choix == "1":
@@ -28,9 +26,4 @@ def page35(gameState: dict) -> int:
         else:
             print("Dommage, tu n'as pas réussi à construire d'embarcation. Tu ne peux pas prendre la mer.")
             res = 35
-<<<<<<< HEAD:histoire_A12/page35.py
-=======
-
-    mort(gameState)
->>>>>>> origin/main:histoire_E14/page35.py
     return res
