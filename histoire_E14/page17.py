@@ -12,17 +12,8 @@ def page17(gameState: dict) -> int:
             gameState["inventaire"].append("kit_soin")
         gameState["vie"] += 20
     else:
-<<<<<<< HEAD:histoire_A12/page17.py
         print("Dommage, tu n'as pas trouvé la clé qui permet d'ouvrir ce coffre. Il reste verrouillé : tu ne peux pas récupérer son contenu.")
         gameState["energie"] -= 10
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
     res = -1 if gameState["energie"] <= 0 or gameState["vie"] <= 0 else 21
-=======
-        print("Dommage, tu n'as pas trouvé la clé secrète : le coffre reste verrouillé et tu perds du temps.")
-        gameState["faim"] -= 10
-        print(f"Vie : {gameState['vie']} | Faim : {gameState['faim']}")
-        res = 21
-
-    mort(gameState)
->>>>>>> origin/main:histoire_E14/page17.py
     return res

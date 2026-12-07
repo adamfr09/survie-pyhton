@@ -25,9 +25,4 @@ def page26(gameState: dict) -> int:
         print("Sans outil, les pièces tiennent mal ensemble. Tu perds du temps et de l'énergie à tenter de les fixer.")
         gameState["energie"] -= 15
         res = 31
-<<<<<<< HEAD:histoire_A12/page26.py
-=======
-
-    mort(gameState)
->>>>>>> origin/main:histoire_E14/page26.py
     return res

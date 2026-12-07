@@ -14,9 +14,4 @@ def page22(gameState: dict) -> int:
         res = -1
     else:
         res = 23
-<<<<<<< HEAD:histoire_A12/page22.py
-=======
-
-    mort(gameState)
->>>>>>> origin/main:histoire_E14/page22.py
     return res

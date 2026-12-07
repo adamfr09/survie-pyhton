@@ -15,13 +15,6 @@ def page15(gameState: dict) -> int:
         print("Tu consacres ton temps à fouiller le rivage parmi les débris.")
         res = 17
     else:
-<<<<<<< HEAD:histoire_A12/page15.py
         print("Tu laisses les débris derrière toi et prends le chemin des hauteurs.")
         res = 18
-=======
-        print("Choix invalide.")
-        res = 15
-
-    mort(gameState)
->>>>>>> origin/main:histoire_E14/page15.py
     return res

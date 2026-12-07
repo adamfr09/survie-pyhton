@@ -28,9 +28,4 @@ def page35(gameState: dict) -> int:
         else:
             print("Dommage, tu n'as pas réussi à construire d'embarcation. Tu ne peux pas prendre la mer.")
             res = 35
-<<<<<<< HEAD:histoire_A12/page35.py
-=======
-
-    mort(gameState)
->>>>>>> origin/main:histoire_E14/page35.py
     return res

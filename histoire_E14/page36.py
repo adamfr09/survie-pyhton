@@ -13,9 +13,4 @@ def page36(gameState: dict) -> int:
     else:
         print("Dommage, ton matériel ne permet pas de produire un signal assez visible. Personne ne semble te repérer.")
         res = 38
-<<<<<<< HEAD:histoire_A12/page36.py
-=======
-
-    mort(gameState)
->>>>>>> origin/main:histoire_E14/page36.py
     return res

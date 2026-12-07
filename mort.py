@@ -4,8 +4,8 @@ def mort(gameState : dict) -> str:
         print(f"Vie : {gameState['vie']}")
         print("Tu es mort. La partie est terminée.")
         res = -1
-    elif gameState["faim"] <= 0:
-        print(f"Faim : {gameState['faim']}")
+    elif gameState["energie"] <= 0:
+        print(f"energie : {gameState['energie']}")
         print("Tu es mort de faim. La partie est terminée.")
         res = -1
     else:

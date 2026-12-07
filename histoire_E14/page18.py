@@ -26,9 +26,4 @@ def page18(gameState: dict) -> int:
         if "indice_relief" not in gameState["inventaire"]:
             gameState["inventaire"].append("indice_relief")
         res = 22
-<<<<<<< HEAD:histoire_A12/page18.py
-=======
-
-    mort(gameState)
->>>>>>> origin/main:histoire_E14/page18.py
     return res

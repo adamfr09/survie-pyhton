@@ -13,14 +13,7 @@ def page19(gameState: dict) -> int:
         print("Tu décides de tenter ta chance. Tu ne sais pas encore si cette décision t'aidera ou aggravera ton état.")
         res = 20
     else:
-<<<<<<< HEAD:histoire_A12/page19.py
         print("Tu refuses de prendre ce risque. Tu évites de goûter une plante inconnue, mais tu dois poursuivre tes recherches sans ce possible remède.")
         gameState["energie"] -= 10
         res = -1 if gameState["energie"] <= 0 else 21
-=======
-        print("choix invalide.")
-        res = 19
-
-    mort(gameState)
->>>>>>> origin/main:histoire_E14/page19.py
     return res

@@ -13,10 +13,5 @@ def page31(gameState: dict) -> int:
             gameState["inventaire"].append("radeau_fragile")
         print("Tu parviens à terminer un radeau de fortune, mais ses attaches restent fragiles. Il pourra peut-être flotter, sans garantir une traversée sûre.")
         res = 32
-<<<<<<< HEAD:histoire_A12/page31.py
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
-=======
-
-    mort(gameState)
->>>>>>> origin/main:histoire_E14/page31.py
     return res
