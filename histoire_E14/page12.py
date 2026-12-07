@@ -1,0 +1,22 @@
+from mort import mort
+from ASCII.ascii_tempete import ascii_tempete
+from statut import statut
+
+
+def page12(gameState: dict) -> int:
+    res: int = -2
+    ascii_tempete()
+    print("=== PREMIÈRE NUIT : LA TEMPÊTE ===")
+    print("Au milieu de la nuit, une violente tempête s'abat sur l'île.")
+    if "abri" in gameState["inventaire"]:
+        print("Heureusement, tu as construit un abri. Il te protège de la pluie et du vent, même si la tempête te fatigue.")
+        gameState["malade"] = False
+        gameState["energie"] -= 10
+        res = 15
+    else:
+        print("Dommage, tu n'as pas construit d'abri. Tu passes la nuit sous la pluie froide et le vent. Au matin, tu es malade et tu as perdu des points de vie.")
+        gameState["malade"] = True
+        gameState["vie"] -= 20
+        res = -1 if gameState["vie"] <= 0 else 13
+    statut(gameState)
+    return res

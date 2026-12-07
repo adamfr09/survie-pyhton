@@ -1,0 +1,37 @@
+from mort import mort
+from OUTILS.minijeu_feu import minijeu_feu
+from statut import statut
+
+
+def page8(gameState: dict) -> int:
+    res: int = -2
+    statut(gameState)
+    print("La nuit commence à tomber. Tu regagnes ton campement sur la plage.")
+    if "briquet" in gameState["inventaire"]:
+        print("Tu as encore le briquet trouvé après le naufrage.")
+        print("1 - Essayer d'allumer un feu  2 - Économiser tes forces et dormir")
+        choix: str = ""
+        while choix not in ("1", "2"):
+            choix = input("> ")
+            if choix not in ("1", "2"):
+                print("Choix invalide. Saisis 1 ou 2.")
+        if choix == "1":
+            if minijeu_feu(gameState):
+                gameState["vie"] += 10
+                print("Tu réussis à allumer un feu : sa chaleur te redonne un peu de vie.")
+                if "stock_poissons" in gameState["inventaire"]:
+                    gameState["energie"] += 20
+                    gameState["inventaire"].remove("stock_poissons")
+                    print("Tu fais cuire les poissons conservés. Ce repas te redonne de l'énergie.")
+                else:
+                    print("Tu n'as pas de réserve de poissons : tu profites de la chaleur, mais tu ne récupères pas d'énergie grâce à un repas.")
+            else:
+                print("Tu n'arrives pas à allumer le feu. Tu passes la nuit sans sa chaleur et sans pouvoir faire cuire tes réserves.")
+        else:
+            print("Tu renonces à allumer le feu. Tu économises ton briquet, mais tu ne profites ni de sa chaleur ni d'un repas chaud.")
+        res = 12
+    else:
+        print("Dommage, tu n'as pas de briquet. Tu ne peux pas allumer de feu ni faire cuire tes réserves ce soir.")
+        res = 12
+    print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
+    return res
