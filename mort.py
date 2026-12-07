@@ -1,13 +1,11 @@
-def mort(gameState : dict) -> str:
-    res : int = -2
-    if gameState["vie"] <= 0:
+def mort(gameState: dict) -> int:
+    """Retourne -1 si la vie ou l'énergie est épuisée, sinon 0."""
+    if gameState.get("vie", 0) <= 0:
         print(f"Vie : {gameState['vie']}")
-        print("Tu es mort. La partie est terminée.")
-        res = -1
-    elif gameState["faim"] <= 0:
-        print(f"Faim : {gameState['faim']}")
-        print("Tu es mort de faim. La partie est terminée.")
-        res = -1
-    else:
-        res=0
-    return res   
+        print("Tu n'as plus assez de forces pour continuer. La partie est terminée.")
+        return -1
+    if gameState.get("energie", 0) <= 0:
+        print(f"Énergie : {gameState['energie']}")
+        print("Tu n'as plus assez d'énergie pour continuer. La partie est terminée.")
+        return -1
+    return 0
