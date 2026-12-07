@@ -14,5 +14,6 @@ def page34(gameState: dict) -> int:
         gameState["jour"] = 4
         res = 35
 
-    mort(gameState)
+    if mort(gameState) == -1:
+        res = -1
     return res
