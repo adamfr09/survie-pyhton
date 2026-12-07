@@ -55,7 +55,7 @@ VERSION_SIMPLE = """
   ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~
  ~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^~^
 """
-RESET = "\\033[0m"
+RESET = "\033[0m"
 
 
 def couleurs_disponibles() -> bool:
@@ -96,7 +96,7 @@ def rendre_image(grille: list) -> list:
         ligne = ""
         for x in range(len(grille[0])):
             haut, bas = PALETTE[grille[y][x]], PALETTE[grille[y + 1][x]]
-            ligne += f"\\033[38;2;{haut[0]};{haut[1]};{haut[2]}m\\033[48;2;{bas[0]};{bas[1]};{bas[2]}m▀"
+            ligne += f"\033[38;2;{haut[0]};{haut[1]};{haut[2]}m\033[48;2;{bas[0]};{bas[1]};{bas[2]}m▀"
         lignes.append(ligne + RESET)
     return lignes
 
@@ -110,13 +110,13 @@ def ascii_tempete(cycles: int = 36, delai: float = 0.08) -> None:
     hauteur = len(FOND) // 2
     # Sauvegarde la position juste après le récit précédent. Chaque image est
     # redessinée à cet endroit : les lignes affichées avant l'animation restent intactes.
-    sys.stdout.write("\\033[s")
+    sys.stdout.write("\033[s")
     for phase in range(cycles):
-        sys.stdout.write("\\033[u")
-        sys.stdout.write("\\n".join(rendre_image(construire_grille(phase))) + "\\n")
+        sys.stdout.write("\033[u")
+        sys.stdout.write("\n".join(rendre_image(construire_grille(phase))) + "\n")
         sys.stdout.flush()
         time.sleep(delai)
     # Laisse la dernière image visible et place le curseur juste en dessous.
-    sys.stdout.write("\\033[u")
-    sys.stdout.write("\\n".join(rendre_image(construire_grille(cycles - 1))) + "\\n")
+    sys.stdout.write("\033[u")
+    sys.stdout.write("\n".join(rendre_image(construire_grille(cycles - 1))) + "\n")
     sys.stdout.flush()
