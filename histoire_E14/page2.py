@@ -1,4 +1,5 @@
 from mort import mort
+
 def page2(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
@@ -19,5 +20,6 @@ def page2(gameState: dict) -> int:
     else:
         print("Choix invalide.")
         res = 2 
+    
     mort()
     return res

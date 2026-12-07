@@ -1,5 +1,4 @@
 from mort import mort
-
 from ASCII.ascii_tempete import ascii_tempete
 from statut import statut
 

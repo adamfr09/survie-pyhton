@@ -1,5 +1,6 @@
 from mort import mort
 from ASCII.ascii_peche_plage import ascii_peche_plage
+
 def page3(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
@@ -22,5 +23,6 @@ def page3(gameState: dict) -> int:
     else:
         print("Choix invalide.")
         res = 3
+    
     mort()
     return res

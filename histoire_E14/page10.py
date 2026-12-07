@@ -1,6 +1,6 @@
 from mort import mort
-
 from ASCII.ascii_ile_pointe import ascii_ile_pointe
+
 def page10(gameState: dict) -> int:
     res: int = -2
 

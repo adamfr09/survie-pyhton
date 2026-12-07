@@ -1,5 +1,4 @@
 from mort import mort
-
 from OUTILS.minijeu_feu import minijeu_feu
 from statut import statut
 

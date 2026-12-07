@@ -1,5 +1,4 @@
 from mort import mort
-
 from ASCII.ascii_choix_parcours import ascii_choix_parcours
 
 def page7(gameState: dict) -> int:

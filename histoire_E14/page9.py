@@ -1,7 +1,5 @@
 from mort import mort
-
 from ASCII.ascii_clairiere import ascii_clairiere
-
 
 def page9(gameState: dict) -> int:
     res: int = -2

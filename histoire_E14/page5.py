@@ -1,6 +1,6 @@
 from mort import mort
-
 from ASCII.ascii_bateau_loin import ascii_bateau_loin
+
 def page5(gameState: dict) -> int:
     res: int = -2
                          
