@@ -1,5 +1,3 @@
-from mort import mort
-
 def page22(gameState: dict) -> int:
     res: int = -2
     print("Le soleil se couche sur les hauteurs de l'île. Tu regagnes ton campement.")
@@ -10,13 +8,5 @@ def page22(gameState: dict) -> int:
     else:
         print("Tu n'es pas malade et peux regagner le campement sans difficulté supplémentaire.")
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
-    if gameState["energie"] <= 0 or gameState["vie"] <= 0:
-        res = -1
-    else:
-        res = 23
-<<<<<<< HEAD:histoire_A12/page22.py
-=======
-
-    mort(gameState)
->>>>>>> origin/main:histoire_E14/page22.py
+    res = -1 if gameState["energie"] <= 0 or gameState["vie"] <= 0 else 23
     return res
