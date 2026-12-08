@@ -6,7 +6,7 @@ def page7(gameState: dict) -> int:
     print("Après avoir marché un long moment, tu réalises que tu t'es perdu. Pour rejoindre le campement, tu peux traverser la forêt ou longer la plage.")
     ascii_choix_parcours()
 
-    # # La saisie est répétée jusqu'à ce que le joueur choisisse un chemin existant.
+    # La saisie est répétée jusqu'à ce que le joueur choisisse un chemin existant.
     choix: str = ""
     while choix not in ("1", "2"):
         print("1 - Traverser la forêt  2 - Longer la plage")
