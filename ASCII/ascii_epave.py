@@ -310,21 +310,32 @@ def rendre_image(grille: list) -> list:
         lignes.append(ligne + RESET)
     return lignes
 
-
 def ascii_epave(cycles: int = 36, delai: float = 0.09) -> None:
-    """Affiche la scène animée du bateau échoué et des vagues."""
+    """Affiche la scène animée sur place sans effacer le texte précédent."""
     if not couleurs_disponibles():
         print(VERSION_SIMPLE)
         return
 
-    commande_effacer = "cls" if os.name == "nt" else "clear"
-    for phase in range(cycles):
-        os.system(commande_effacer)
-        lignes = rendre_image(construire_grille(phase))
-        print()
-        print("\n".join(lignes), flush=True)
-        time.sleep(delai)
-    print()
+    hauteur_bloc = len(SCENE) // 2 + 1  # 22 lignes d'image + 1 ligne vide avant
+
+    sys.stdout.write("\033[?25l")  # Masque le curseur pendant l'animation
+    sys.stdout.flush()
+
+    try:
+        for phase in range(cycles):
+            lignes = rendre_image(construire_grille(phase))
+
+            if phase > 0:
+                # Remonte uniquement sur la hauteur de l'ASCII, sans toucher à l'histoire au-dessus
+                sys.stdout.write(f"\033[{hauteur_bloc}F")
+
+            sys.stdout.write("\n" + "\n".join(lignes) + "\n")
+            sys.stdout.flush()
+            time.sleep(delai)
+    finally:
+        # Réaffiche toujours le curseur, même si l'utilisateur interrompt (Ctrl+C)
+        sys.stdout.write("\033[?25h")
+        sys.stdout.flush()
 
 
 if __name__ == "__main__":
