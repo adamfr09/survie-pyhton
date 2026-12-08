@@ -1,22 +1,17 @@
-from mort import mort
-
 def page19(gameState: dict) -> int:
     res: int = -2
-
-    print("Après avoir examiné la plante sous toutes ses coutures, tu dois prendre ta décision.")
-    print("1 - Manger la plante")
-    print("2 - Ne pas la manger et continuer ton chemin")
-
-    choix = input("> ")
+    print("Tu as observé la plante, mais tu ne peux pas être certain de son identité à partir de ces seuls indices.")
+    print("1 - Prendre le risque de la manger  2 - Ne pas y toucher et poursuivre ton chemin")
+    choix: str = ""
+    while choix not in ("1", "2"):
+        choix = input("> ").strip()
+        if choix not in ("1", "2"):
+            print("Choix invalide. Saisis 1 ou 2.")
     if choix == "1":
+        print("Tu décides de tenter ta chance. Tu ne sais pas encore si cette décision t'aidera ou aggravera ton état.")
         res = 20
-    elif choix == "2":
-        print("Tu laisses la plante derrière toi et avances prudemment.")
-        gameState["faim"] -= 10
-        res = 21
     else:
-        print("choix invalide.")
-        res = 19
-
-    mort(gameState)
+        print("Tu refuses de goûter une plante inconnue et poursuis tes recherches sans ce possible remède.")
+        gameState["energie"] -= 10
+        res = -1 if gameState["energie"] <= 0 else 21
     return res

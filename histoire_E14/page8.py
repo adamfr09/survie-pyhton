@@ -5,38 +5,33 @@ from ASCII.ascii_feu_camp import ascii_feu_camp
 
 def page8(gameState: dict) -> int:
     res: int = -2
-
     statut(gameState)
-    print("La nuit commence à tomber sur l'île. Tu reviens au campement sur la plage.")
-
+    print("La nuit commence à tomber. Tu regagnes ton campement sur la plage.")
+    ascii_feu_camp()
     if "briquet" in gameState["inventaire"]:
-        print("Tu as un briquet dans ton inventaire.")
-        print("1 - Tenter d'allumer un feu pour te réchauffer et cuire ta nourriture")
-        print("2 - Garder tes forces et aller dormir directement")
-        choix: str = input("> ")
-
+        print("Tu as encore le briquet trouvé après le naufrage.")
+        print("1 - Essayer d'allumer un feu  2 - Économiser tes forces et dormir")
+        choix: str = ""
+        while choix not in ("1", "2"):
+            choix = input("> ")
+            if choix not in ("1", "2"):
+                print("Choix invalide. Saisis 1 ou 2.")
         if choix == "1":
             if minijeu_feu(gameState):
                 gameState["vie"] += 10
-
                 if "stock_poissons" in gameState["inventaire"]:
-                    gameState["faim"] += 20
-                    print("Tu grilles ton poisson au feu ! Faim +20, Vie +10.")
+                    gameState["energie"] += 20
+                    gameState["inventaire"].remove("stock_poissons")
+                    print("Tu fais cuire les poissons conservés. Ce repas te redonne de l'énergie.")
                 else:
-                    print("La chaleur du feu te redonne des forces. Vie +10. Malheusereusement, tu n'as pas de nourriture à cuire.")
+                    print("Tu n'as pas de réserve de poissons : tu profites de la chaleur, mais tu ne récupères pas d'énergie grâce à un repas.")
             else:
-                print("Dommage, tu n'as pas réussi à faire prendre le feu.")
-            res = 12
-        elif choix == "2":
-            print("Tu préfères économiser ton briquet pour plus tard.")
-            res = 12
+                print("Tu n'arrives pas à allumer le feu. Tu passes la nuit sans sa chaleur et sans pouvoir faire cuire tes réserves.")
         else:
-            print("Choix invalide.")
-            res = 8
-    else:
-        print("Dommage, tu n'as pas de briquet : impossible d'allumer un feu ce soir.")
-        print("Tu t'installes dans le froid en attendant le matin.")
+            print("Tu renonces à allumer le feu. Tu économises ton briquet, mais tu ne profites ni de sa chaleur ni d'un repas chaud.")
         res = 12
-
-    mort(gameState)
+    else:
+        print("Dommage, tu n'as pas de briquet. Tu ne peux pas allumer de feu ni faire cuire tes réserves ce soir.")
+        res = 12
+    print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
     return res

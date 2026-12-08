@@ -9,9 +9,10 @@ def page9(gameState: dict) -> int:
     print("Un autre naufragé a vécu ici avant toi ! Tu repères des marques vers le nord.")
     if "indice_cote" not in gameState["inventaire"]:
         gameState["inventaire"].append("indice_cote")
-    gameState["faim"] -= 10
+    gameState["energie"] -= 10
     print("Le soleil décline : tu rentres vers la plage pour la nuit.")
     res = 8
 
-    mort(gameState)
+    if mort(gameState) == -1:
+        res = -1
     return res

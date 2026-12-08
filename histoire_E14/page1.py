@@ -1,30 +1,22 @@
 from ASCII.ascii_epave import ascii_epave
 from ASCII.ascii_plage_choix import ascii_plage_choix
-from mort import mort
 
 def page1(gameState: dict) -> int:
-    res: int = -2                     # par défaut : cas non prévu
+    res: int = -2
     ascii_epave()
-    print(f"{gameState['nom']}, Tu est au milieu de la plage entouré de débris et de cadavre. Pour commencer ta survie que préfère tu faire")
     ascii_plage_choix()
-    print("1 - Fouiller les bagages  2 - Fouiller les cadavres")
-    choix: str = input("> ")
-
+    print(f"{gameState['nom']}, tu te retrouves au milieu de la plage, entouré de débris. Le naufrage vient de se produire. Tu dois agir rapidement pour préparer ta survie.")
+    print("1 - Fouiller les bagages  2 - Fouiller les affaires des victimes")
+    choix: str = ""
+    while choix not in ("1", "2"):
+        choix = input("> ")
+        if choix not in ("1", "2"):
+            print("Choix invalide. Saisis 1 ou 2.")
     if choix == "1":
-        gameState["inventaire"].append("fusée de détresse")
-        gameState["inventaire"].append("boites de conserves")
-        gameState["inventaire"].append("chaussures")
-        print("Tu enfiles les chaussures que tu as trouvé par chance et un manteau qui te protégera. Tu recupères des boites de conserve. Enfin, tu découvres une fusée de détresse")
-        res = 2
-    elif choix == "2":
-        gameState["inventaire"].append("couteau")
-        gameState["inventaire"].append("clé secrète")
-        gameState["inventaire"].append("briquet")
-        print("Tu trouves une mystérieuse clé dans la poche d'un cadavre, tu la ranges précieusement. Tu trouve egalement un couteau, et un briquet dont tu ignore s'il marche encore. ")
-        res = 2
+        gameState["inventaire"].extend(["fusée de détresse", "boîtes de conserve", "chaussures"])
+        print("Tu récupères des provisions, des chaussures et une fusée de détresse. Tu disposes d'un moyen de signaler ta présence, mais pas des outils trouvés dans les autres affaires.")
     else:
-        print("Choix invalide.")
-        res = 1                  # on reste sur cette page
-    
-    mort(gameState)
+        gameState["inventaire"].extend(["couteau", "clé secrète", "briquet"])
+        print("Tu récupères un couteau, un briquet dont tu ignores s'il fonctionne encore et une mystérieuse clé. Tu disposes d'outils utiles, mais tu n'as pas récupéré de provisions ni de fusée de détresse.")
+    res = 2
     return res

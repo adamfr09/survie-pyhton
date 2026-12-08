@@ -10,7 +10,7 @@ def page25(gameState: dict) -> int:
     else:
         print("Dommage, tu n'as pas de chaussures : les pierres coupantes te ralentissent et te blessent.")
         gameState["vie"] -= 15
-        print(f"Vie : {gameState['vie']} | Faim : {gameState['faim']}")
+        print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
         if gameState["vie"] <= 0:
             res = -1
 
@@ -29,5 +29,6 @@ def page25(gameState: dict) -> int:
         elif choix == "2":
             res = 28
 
-    mort(gameState)
+    if mort(gameState) == -1:
+        res = -1
     return res
