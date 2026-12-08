@@ -15,7 +15,7 @@ def page2(gameState: dict) -> int:
     elif choix == "2":
         gameState["inventaire"].append("canne à peche")
         gameState["faim"]=80
-        print("Tu pourra maintetant te nourrir à ta faim, quand tui prendra le temps d'aller pecher. D'ailleurs tu viens d'en attraper un que tu manges immédiatement.")
+        print("Tu pourra maintetant te nourrir à ta faim, quand tu prendras le temps d'aller pecher. D'ailleurs tu viens d'en attraper un que tu manges immédiatement.")
         res = 3
     else:
         print("Choix invalide.")

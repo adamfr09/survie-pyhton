@@ -9,9 +9,7 @@ def page22(gameState: dict) -> int:
         print("Ta fièvre te pèse encore en redescendant.")
         gameState["vie"] -= 10
 
-    print(f"Vie : {gameState['vie']} | Faim : {gameState['faim']}")
-    if gameState["faim"] <= 0 or gameState["vie"] <= 0:
-        res = -1
+    
     else:
         res = 23
 

@@ -1,6 +1,7 @@
 from mort import mort
 from OUTILS.minijeu_feu import minijeu_feu
 from statut import statut
+from ASCII.ascii_feu_camp import ascii_feu_camp
 
 def page8(gameState: dict) -> int:
     res: int = -2
@@ -17,6 +18,7 @@ def page8(gameState: dict) -> int:
         if choix == "1":
             if minijeu_feu(gameState):
                 gameState["vie"] += 10
+
                 if "stock_poissons" in gameState["inventaire"]:
                     gameState["faim"] += 20
                     print("Tu grilles ton poisson au feu ! Faim +20, Vie +10.")
