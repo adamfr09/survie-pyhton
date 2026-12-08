@@ -2,7 +2,7 @@ def page46(gameState: dict) -> int:
     res: int = -2
     print("Quelques jours plus tard, tu as retrouvé tes proches. Tu es en sécurité et tu peux enfin récupérer.")
 
-    # # Les choix précédents sont conservés et influencent le bilan de l'aventure.
+    # Les choix précédents sont conservés et influencent le bilan de l'aventure.
     if gameState.get("a_pris_repos", False):
         print("Le repos pris à bord t'a aidé à reprendre des forces.")
     if gameState.get("recit_partage", False):
@@ -10,7 +10,7 @@ def page46(gameState: dict) -> int:
     if gameState.get("informations_transmises", False):
         print("Les informations transmises au capitaine pourront aider de futurs navigateurs.")
 
-    # # On contrôle la saisie pour éviter de revenir sur la page après une faute de frappe.
+    # On contrôle la saisie pour éviter de revenir sur la page après une faute de frappe.
     choix: str = ""
     while choix not in ("1", "2"):
         print("On te demande ce que tu souhaites faire de cette expérience.")
