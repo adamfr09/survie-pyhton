@@ -4,7 +4,7 @@ def page43(gameState: dict) -> int:
     print("Le bateau approche du port. Des personnes attendent sur le quai pour accueillir les rescapés.")
     print("Avant de descendre, le capitaine te demande si tu souhaites transmettre quelque chose au sujet de l'île.")
 
-    # # La boucle redemande une réponse tant que le choix ne fait pas partie des options.
+    # La boucle redemande une réponse tant que le choix ne fait pas partie des options.
     choix: str = ""
     while choix not in ("1", "2"):
         print("1 - Donner les informations que tu as recueillies")
