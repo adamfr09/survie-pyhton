@@ -1,6 +1,10 @@
+from ASCII.ascii_coffre import ascii_coffre
+
+
 def page17(gameState: dict) -> int:
     res: int = -2
     print("Parmi les débris rejetés par la tempête, tu découvres un coffre fermé par une serrure.")
+    ascii_coffre()
     if "clé secrète" in gameState["inventaire"]:
         print("La clé trouvée après le naufrage correspond à la serrure. Le coffre s'ouvre.")
         print("À l'intérieur, tu trouves une carte de navigation et un nécessaire de premiers secours.")
