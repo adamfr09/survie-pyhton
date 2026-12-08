@@ -4,7 +4,7 @@ from ASCII.ascii_peche_plage import ascii_peche_plage
 def page3(gameState: dict) -> int:
     res: int = -2
     ascii_peche_plage()
-    print("L'après-midi s'étire. Préfères-tu pêcher pour constituer quelques réserves ou te reposer afin de reprendre des forces ?")
+    print("Il te reste du temps pendant cet après-midi. Préfères-tu pêcher pour constituer quelques réserves ou te reposer afin de reprendre des forces ?")
     print("1 - Pêcher  2 - Se reposer")
     choix: str = ""
     while choix not in ("1", "2"):
@@ -20,7 +20,7 @@ def page3(gameState: dict) -> int:
     else:
         gameState["energie"] -= 5
         gameState["vie"] += 20
-        print("Tu te reposes et récupères des points de vie, mais tu ne constitues aucune réserve de nourriture.")
+        print("Tu te reposes et récupères de la vie, mais tu ne constitues aucune réserve de nourriture. Fait attention")
         res = 8
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
     return res
