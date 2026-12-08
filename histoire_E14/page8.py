@@ -10,7 +10,7 @@ def page8(gameState: dict) -> int:
     print("La nuit commence à tomber. Tu regagnes ton campement sur la plage.")
     ascii_feu_camp()
 
-    # # Le briquet conditionne l'accès au mini-jeu et reste dans l'inventaire après usage.
+    # Le briquet conditionne l'accès au mini-jeu et reste dans l'inventaire après usage.
     if "briquet" in gameState["inventaire"]:
         print("Tu as encore le briquet trouvé après le naufrage.")
         choix: str = ""
