@@ -15,7 +15,7 @@ def page39(gameState: dict) -> int:
     else:
         print("Dommage, ton embarcation est trop fragile : les vagues la repoussent vers la plage.")
         print("Tu échoues dans ta tentative de traversée. Tu peux encore essayer d'envoyer un signal de détresse.")
-        # # Le radeau fragile est consommé : le joueur ne peut pas répéter une tentative identique.
+        # Le radeau fragile est consommé : le joueur ne peut pas répéter une tentative identique.
         if "radeau_fragile" in gameState["inventaire"]:
             gameState["inventaire"].remove("radeau_fragile")
         res = 35
