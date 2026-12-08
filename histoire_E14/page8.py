@@ -3,22 +3,27 @@ from OUTILS.minijeu_feu import minijeu_feu
 from statut import statut
 from ASCII.ascii_feu_camp import ascii_feu_camp
 
+
 def page8(gameState: dict) -> int:
     res: int = -2
     statut(gameState)
     print("La nuit commence à tomber. Tu regagnes ton campement sur la plage.")
     ascii_feu_camp()
+
+    # # Le briquet conditionne l'accès au mini-jeu et reste dans l'inventaire après usage.
     if "briquet" in gameState["inventaire"]:
         print("Tu as encore le briquet trouvé après le naufrage.")
-        print("1 - Essayer d'allumer un feu  2 - Économiser tes forces et dormir")
         choix: str = ""
         while choix not in ("1", "2"):
-            choix = input("> ")
+            print("1 - Essayer d'allumer un feu  2 - Économiser tes forces et dormir")
+            choix = input("> ").strip()
             if choix not in ("1", "2"):
                 print("Choix invalide. Saisis 1 ou 2.")
+
         if choix == "1":
             if minijeu_feu(gameState):
                 gameState["vie"] += 10
+                print("Tu réussis à allumer un feu : sa chaleur te redonne un peu de vie.")
                 if "stock_poissons" in gameState["inventaire"]:
                     gameState["energie"] += 20
                     gameState["inventaire"].remove("stock_poissons")
@@ -33,5 +38,6 @@ def page8(gameState: dict) -> int:
     else:
         print("Dommage, tu n'as pas de briquet. Tu ne peux pas allumer de feu ni faire cuire tes réserves ce soir.")
         res = 12
+
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
     return res
