@@ -1,12 +1,14 @@
 from mort import mort
 from OUTILS.minijeu_feu import minijeu_feu
 from statut import statut
+from ASCII.ascii_feu_camp import ascii_feu_camp
 
 
 def page8(gameState: dict) -> int:
     res: int = -2
     statut(gameState)
     print("La nuit commence à tomber. Tu regagnes ton campement sur la plage.")
+    ascii_feu_camp()
     if "briquet" in gameState["inventaire"]:
         print("Tu as encore le briquet trouvé après le naufrage.")
         print("1 - Essayer d'allumer un feu  2 - Économiser tes forces et dormir")
