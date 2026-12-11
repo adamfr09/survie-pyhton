@@ -3,6 +3,7 @@ from ASCII.ascii_peche_plage import ascii_peche_plage
 
 def page3(gameState: dict) -> int:
     res: int = -2
+    print("          ")
     ascii_peche_plage()
     print("L'après-midi s'étire. Préfères-tu pêcher pour constituer quelques réserves ou te reposer afin de reprendre des forces ?")
     print("1 - Pêcher  2 - Se reposer")

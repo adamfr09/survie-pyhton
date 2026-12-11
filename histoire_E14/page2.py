@@ -2,6 +2,7 @@ from mort import mort
 
 def page2(gameState: dict) -> int:
     res: int = -2
+    print("         ")
     print("Après avoir récupéré quelques objets, tu observes les débris de bois de ton ancien bateau. Ils pourraient te servir à aménager un campement.")
     print("1 - Construire un abri  2 - Fabriquer une canne à pêche")
     choix: str = ""

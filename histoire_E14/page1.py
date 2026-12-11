@@ -5,6 +5,7 @@ def page1(gameState: dict) -> int:
     res: int = -2
     ascii_epave()
     ascii_plage_choix()
+    print("             ")
     print(f"{gameState['nom']}, tu te retrouves au milieu de la plage, entouré de débris. Le naufrage vient de se produire. Tu dois agir rapidement pour préparer ta survie.")
     print("1 - Fouiller les bagages  2 - Fouiller les affaires des victimes")
     choix: str = ""
