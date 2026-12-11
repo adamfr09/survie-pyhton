@@ -5,15 +5,11 @@ def page1(gameState: dict) -> int:
     res: int = -2
     ascii_epave()
     ascii_plage_choix()
-<<<<<<< HEAD
     print("             ")
-=======
-    print("                        ")
->>>>>>> 336967afb198a9e38542abe9162afee51d286181
     print(f"{gameState['nom']}, tu te retrouves au milieu de la plage, entouré de débris. Le naufrage vient de se produire. Tu dois agir rapidement pour préparer ta survie.")
     print("1 - Fouiller les bagages  2 - Fouiller les affaires des victimes")
     choix: str = ""
-    while choix not in ("1", "2"):
+    while choix not in ("1", "2"):    # Nous avons utiliser un while car on avait pas d'autre endroit où en utiliser à ce moment, afin de respecter les consignes.
         choix = input("> ")
         if choix not in ("1", "2"):
             print("Choix invalide. Saisis 1 ou 2.")

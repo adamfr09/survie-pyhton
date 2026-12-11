@@ -17,7 +17,8 @@ def page2(gameState: dict) -> int:
         res = 4
     elif choix == "2":
         gameState["inventaire"].append("canne à pêche")
-        gameState["energie"] += 10
         print("Tu fabriques une canne à pêche de fortune et attrapes un poisson. Tu gagnes de l'énergie, mais tu n'auras pas d'abri pour la nuit.")
         res = 3
+    print(f"Vie : {gameState['vie']}")
+    print(f"Énergie : {gameState['energie']}")
     return res

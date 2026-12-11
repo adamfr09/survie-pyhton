@@ -13,15 +13,16 @@ def page3(gameState: dict) -> int:
         if choix not in ("1", "2"):
             print("Choix invalide. Saisis 1 ou 2.")
     if choix == "1":
-        gameState["energie"] += 20
+        gameState["energie"] += 10
         if "stock_poissons" not in gameState["inventaire"]:
             gameState["inventaire"].append("stock_poissons")
-        print("Tu attrapes plusieurs poissons et en gardes pour plus tard. Tu récupères de l'énergie et disposeras d'un repas pour la nuit si tu parviens à allumer un feu.")
+        print("Tu attrapes plusieurs poissons et en gardes pour plus tard. Tu récupères de l'énergie et auras un repas pour la nuit si tu allume un feu.")
         res = 5
     else:
         gameState["energie"] -= 5
         gameState["vie"] += 20
         print("Tu te reposes et récupères de la vie, mais tu ne constitues aucune réserve de nourriture. Fait attention")
         res = 8
-    print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
+    print(f"Vie : {gameState['vie']}")
+    print(f"Énergie : {gameState['energie']}")
     return res
