@@ -8,16 +8,19 @@ def page1(gameState: dict) -> int:
     print("             ")
     print(f"{gameState['nom']}, tu te retrouves au milieu de la plage, entouré de débris. Le naufrage vient de se produire. Tu dois agir rapidement pour préparer ta survie.")
     print("1 - Fouiller les bagages  2 - Fouiller les affaires des victimes")
+    
+    # Nous avons utiliser un while car on avait pas d'autre endroit où en utiliser à ce moment, afin de respecter les consignes.
+    # La saisie est répétée jusqu'à ce que le joueur choisisse un chemin existant.
     choix: str = ""
-    while choix not in ("1", "2"):    # Nous avons utiliser un while car on avait pas d'autre endroit où en utiliser à ce moment, afin de respecter les consignes.
+    while choix not in ("1", "2"):
         choix = input("> ")
         if choix not in ("1", "2"):
             print("Choix invalide. Saisis 1 ou 2.")
-    if choix == "1":
-        gameState["inventaire"].extend(["fusée de détresse", "boîtes de conserve", "chaussures"])
-        print("Tu récupères des provisions, des chaussures et une fusée de détresse. Tu disposes d'un moyen de signaler ta présence, mais pas des outils trouvés dans les autres affaires.")
+    if choix == "1":   
+        gameState["inventaire"].extend(["fusée de détresse", "boîte de conserve", "chaussures"])
+        print("Tu récupères des provisions, des chaussures et une fusée de détresse. Tu disposes d'un moyen de signaler ta présence.")
     else:
         gameState["inventaire"].extend(["couteau", "clé secrète", "briquet"])
-        print("Tu récupères un couteau, un briquet dont tu ignores s'il fonctionne encore et une mystérieuse clé. Tu disposes d'outils utiles, mais tu n'as pas récupéré de provisions ni de fusée de détresse.")
+        print("Tu récupères un couteau, un briquet dont tu ignores s'il fonctionne encore et une mystérieuse clé.")
     res = 2
     return res

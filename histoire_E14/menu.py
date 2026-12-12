@@ -1,3 +1,5 @@
+from statut import statut
+
 def menu() -> dict:
     """Prépare une nouvelle partie et retourne l'état initial du joueur."""
     print("=== CRÉATION DU PERSONNAGE ===")
@@ -15,5 +17,5 @@ def menu() -> dict:
         "jour": 1,
     }
     print(f"Bienvenue, {nom} ! Après un naufrage, tu échoues sur une île inconnue. Tu es épuisé et tu n'as presque plus de réserves. Il va falloir t'organiser pour survivre.")
-    print(f"Énergie : {gameState['energie']} | Vie : {gameState['vie']}")
+    statut(gameState)
     return gameState

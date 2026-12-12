@@ -15,7 +15,7 @@ def page4(gameState: dict) -> int:
         print(f"Tu te reposes à l'abri et récupères des forces. Énergie : {gameState['energie']} | Vie : {gameState['vie']}")
         res = 8
     elif choix == "2":
-        print("Tu quittes le campement pour explorer l'île. Tu devras retrouver ton chemin avant la nuit.")
+        print("Tu quittes le campement pour aller explorer l'île. Tu devras retrouver ton chemin avant la nuit.")
         res = 7
     else:
         print("Choix invalide. Saisis 1 ou 2.")

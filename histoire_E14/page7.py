@@ -3,14 +3,14 @@ from ASCII.ascii_choix_parcours import ascii_choix_parcours
 
 def page7(gameState: dict) -> int:
     res: int = -2
-    print("Après avoir marché un long moment, tu réalises que tu t'es perdu. Pour rejoindre le campement, tu peux traverser la forêt ou longer la plage.")
+    print("Après avoir marché un long moment, tu réalises que tu t'es trop éloigné.")
+    print("Pour rejoindre le campement, tu peux traverser la forêt ou longer la plage.")
     ascii_choix_parcours()
 
-    # La saisie est répétée jusqu'à ce que le joueur choisisse un chemin existant.
     choix: str = ""
     while choix not in ("1", "2"):
         print("1 - Traverser la forêt  2 - Longer la plage")
-        choix = input("> ").strip()
+        choix = input("> ")
         if choix not in ("1", "2"):
             print("Choix invalide. Saisis 1 ou 2.")
 

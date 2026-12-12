@@ -13,9 +13,9 @@ def page13(gameState: dict) -> int:
             print("Choix invalide. Saisis 1 ou 2.")
 
     if choix == "1":
-        print("Malgré ta faiblesse, tu te diriges vers l'orée de la forêt à la recherche d'un remède.")
+        print("Malgré ta faiblesse, tu entres dansla forêt à la recherche d'un remède.")
         res = 16
     else:
-        print("Tu avances lentement vers le rivage. Parmi les débris, tu distingues un coffre fermé.")
+        print("Tu avances sur la plage. Parmi les débris, tu aperçois un coffre fermé.")
         res = 17
     return res
