@@ -6,7 +6,7 @@ from ASCII.ascii_feu_camp import ascii_feu_camp
 
 def page8(gameState: dict) -> int:
     res: int = -2
-    statut(gameState)
+    statut(gameState)      #comme c'est la fin de la journée,on rappelle les stats du joueur et ce qu'il possède.
     print("La nuit commence à tomber. Tu regagnes ton campement sur la plage.")
 
     # Le briquet conditionne l'accès au mini-jeu.
@@ -19,6 +19,7 @@ def page8(gameState: dict) -> int:
             if choix not in ("1", "2"):
                 print("Choix invalide. Saisis 1 ou 2.")
 
+#partie compliqué, avec bcp de conditions, mais qui permet d'offir des vraies consequences en fonctions de ses choix du debut   
         if choix == "1":
             if minijeu_feu(gameState):
                 ascii_feu_camp()

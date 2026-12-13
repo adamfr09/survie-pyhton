@@ -1,10 +1,11 @@
 def page19(gameState: dict) -> int:
     res: int = -2
-    print("Tu as observé la plante, mais tu ne peux pas être certain de son identité à partir de ces seuls indices.")
+    print("Tu as observé la plante, mais tu ne peux pas être sur de sa nature à partir de ces seuls indices.")
     print("1 - Prendre le risque de la manger  2 - Ne pas y toucher et poursuivre ton chemin")
     choix: str = ""
     while choix not in ("1", "2"):
-        choix = input("> ").strip()
+        print("1 - Oui  2 - Non")
+        choix = input("> ")
         if choix not in ("1", "2"):
             print("Choix invalide. Saisis 1 ou 2.")
     if choix == "1":

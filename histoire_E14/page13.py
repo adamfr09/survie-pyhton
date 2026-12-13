@@ -3,7 +3,7 @@ from mort import mort
 def page13(gameState: dict) -> int:
     res: int = -2
     print("=== JOUR 2 ===")
-    print("Tu te réveilles trempé, parcouru de frissons et fiévreux après cette nuit passée sous la pluie.")
+    print("Tu te réveilles trempé et fiévreux après cette nuit passée sous la pluie.")
     print("Tu dois trouver de l'aide avant que ton état ne s'aggrave.")
     print("1 - Chercher une plante dans la forêt  2 - Fouiller les débris rejetés par la tempête")
     choix: str = ""

@@ -5,7 +5,7 @@ def page21(gameState: dict) -> int:
         print("Heureusement, tu as gardé ta canne à pêche. Tu attrapes quelques poissons et reprends de l'énergie.")
         gameState["energie"] += 15
     else:
-        print("Dommage, tu n'as pas de canne à pêche. Tu ne trouves qu'un repas très maigre et perds de l'énergie.")
+        print("Dommage, tu n'avais pas construit de canne à pêche. Tu ne trouves qu'un fruit et tu perds de l'énergie.")
         gameState["energie"] -= 15
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
     res = -1 if gameState["energie"] <= 0 or gameState["vie"] <= 0 else 23

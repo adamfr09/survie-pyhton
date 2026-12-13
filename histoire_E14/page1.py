@@ -9,8 +9,8 @@ def page1(gameState: dict) -> int:
     print(f"{gameState['nom']}, tu te retrouves au milieu de la plage, entouré de débris. Le naufrage vient de se produire. Tu dois agir rapidement pour préparer ta survie.")
     print("1 - Fouiller les bagages  2 - Fouiller les affaires des victimes")
     
-    # Nous avons utiliser un while car on avait pas d'autre endroit où en utiliser à ce moment, afin de respecter les consignes.
-    # La saisie est répétée jusqu'à ce que le joueur choisisse un chemin existant.
+    # Nous avons utiliser un while car on avait pas d'autre endroit où en utiliser à ce moment, afin de respecter les consignes. On l'a donc utilisé pour la majorité de nos pages car ca marchait bien.
+    # Le jeu reprosose le choix jusqu'à ce que le joueur choisisse un chemin existant.
     choix: str = ""
     while choix not in ("1", "2"):
         choix = input("> ")
