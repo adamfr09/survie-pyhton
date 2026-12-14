@@ -203,19 +203,30 @@ def rendre_image(grille: list) -> list:
 
 
 def ascii_peche_plage(cycles: int = 36, delai: float = 0.09) -> None:
-    """Affiche la scène animée d'une personne pêchant dans l'eau de la plage."""
+    """Affiche la scène animée sous le texte existant sans l'effacer."""
     if not couleurs_disponibles():
         print(VERSION_SIMPLE)
         return
 
-    commande_effacer = "cls" if os.name == "nt" else "clear"
-    for phase in range(cycles):
-        os.system(commande_effacer)
-        lignes = rendre_image(construire_grille(phase))
-        print()
-        print("\n".join(lignes), flush=True)
-        time.sleep(delai)
-    print()
+    nb_lignes_image = len(FOND) // 2
+
+    # Réserve l'espace de l'image sous le texte actuel afin que le haut ne soit jamais coupé
+    sys.stdout.write("\n" * (nb_lignes_image + 1))
+    sys.stdout.write("\033[?25l")
+    sys.stdout.flush()
+
+    try:
+        for phase in range(cycles):
+            lignes = rendre_image(construire_grille(phase))
+            # Remonte exactement au début de la zone réservée pour l'animation
+            sys.stdout.write(f"\033[{nb_lignes_image}A\r")
+            for ligne in lignes:
+                sys.stdout.write(ligne + "\033[K\n")
+            sys.stdout.flush()
+            time.sleep(delai)
+    finally:
+        sys.stdout.write("\033[?25h")
+        sys.stdout.flush()
 
 
 if __name__ == "__main__":

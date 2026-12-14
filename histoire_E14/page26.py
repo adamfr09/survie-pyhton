@@ -1,27 +1,14 @@
 def page26(gameState: dict) -> int:
     res: int = -2
     print("Près du littoral, de forts courants agitent la zone où tu veux assembler ton embarcation.")
-    print("1 - Utiliser ton couteau pour tailler les pièces et ajuster les attaches")
-    print("2 - Tenter l'assemblage sans outil de coupe")
-    choix: str = ""
-    while choix not in ("1", "2"):
-        choix = input("> ").strip()
-        if choix not in ("1", "2"):
-            print("Choix invalide. Saisis 1 ou 2.")
-    if choix == "1":
-        if "couteau" in gameState["inventaire"]:
-            print("Grâce à ton couteau, tu façonnes des assemblages solides malgré les vagues.")
-            if "assemblage_solide" not in gameState["inventaire"]:
-                gameState["inventaire"].append("assemblage_solide")
-            res = 30
-        else:
-            print("Dommage, tu n'as pas de couteau. Tu ne peux pas tailler correctement les pièces : l'embarcation sera fragile.")
-            gameState["energie"] -= 10
-            res = 31
+    if "cordes_solides" in gameState["inventaire"]:
+        print("Les cordes solides récupérées plus tôt te permettent d'attacher fermement les troncs.")
+        gameState["inventaire"].append("assemblage_solide")
+        res = 30
     else:
-        print("Sans outil, les pièces tiennent mal ensemble. Tu perds du temps et de l'énergie à tenter de les fixer.")
+        print("Sans cordes, les troncs se détachent. Tu perds de l'énergie à essayer, mais tu ne parviens pas à construire de radeau.")
         gameState["energie"] -= 15
-        res = 31
+        res = 32
     if gameState["energie"] <= 0:
         res = -1
     return res

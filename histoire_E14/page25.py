@@ -15,7 +15,7 @@ def page25(gameState: dict) -> int:
             res = -1
 
     if res == -2:    #on a rajouté c emorceu apres, pour rajouter un choix. cette ligne continue l'histoire si on est encre en vie.
-        print("1 - Poursuivre l'escalade directe vers le point de signalisation")
+        print("1 - Poursuivre le chemin prévu vers le point de signalisation")
         print("2 - Emprunter le passage latéral près de la paroi")
 
         choix: str = ""

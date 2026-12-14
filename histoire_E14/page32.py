@@ -1,6 +1,6 @@
 def page32(gameState: dict) -> int:
     res: int = -2
-    print("La nuit tombe sur le littoral. Ton embarcation repose près du rivage pour demain.")
+    print("La nuit tombe sur le littoral. Tu t'installes pour passer la nuit.")
     print("Tu te reposes, mais le froid et la fatigue te coûtent encore de l'énergie.")
     gameState["energie"] -= 10
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
