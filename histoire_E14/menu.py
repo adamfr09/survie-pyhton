@@ -16,6 +16,6 @@ def menu() -> dict:
         "malade": False,
         "jour": 1,
     }
-    print(f"Bienvenue, {nom} ! Après un naufrage, tu échoues sur une île inconnue. Tu es épuisé et tu n'as presque plus de réserves. Il va falloir t'organiser pour survivre.")
+    print("Bienvenue,", nom, "! Après un naufrage, tu échoues sur une île inconnue. Tu es épuisé et tu n'as presque plus de réserves. Il va falloir t'organiser pour survivre.")
     statut(gameState)
     return gameState

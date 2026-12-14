@@ -21,7 +21,7 @@ def page7(gameState: dict) -> int:
             print("Dommage, tu n'as pas de chaussures. Le passage dans la forêt te blesse et te fait perdre beaucoup de vie.")
             gameState["vie"] -= 50
         gameState["energie"] -= 40
-        if gameState["vie"] <= 0:                #Autre méthodeque la fonction mort pour verifier que le joueur est encore en vie
+        if gameState["vie"] <= 0:                #Autre méthode que la fonction mort pour verifier que le joueur est encore en vie
             res = 11
         elif gameState["energie"] <= 0:
             res = -1

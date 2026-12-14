@@ -18,5 +18,9 @@ def page12(gameState: dict) -> int:
         gameState["malade"] = True    #utilisation d'un booléen pour indiquer le statut malade du joueur.
         gameState["vie"] -= 20
         res = -1 if gameState["vie"] <= 0 else 13
-    statut(gameState)
+
+    if mort(gameState) == -1:
+            res = -1
+    else:
+        statut(gameState)
     return res
