@@ -1,6 +1,6 @@
 def page27(gameState: dict) -> int:
     res: int = -2
-    print("Arrivé au sommet du cap, tu repères un endroit dégagé face à la mer.")
+    print("Tu es arrivé au sommet, et tu remarques que cet endroit ferai un bon endroit pour signaler ta présence car tu es visible de loin")
     if "briquet" in gameState["inventaire"] or "fusée de détresse" in gameState["inventaire"]:
         print("Tu prépares un emplacement visible pour envoyer un signal dès que les conditions seront favorables.")
         if "signal_pret" not in gameState["inventaire"]:
