@@ -12,7 +12,7 @@ def page19(gameState: dict) -> int:
         print("Tu décides de tenter ta chance. Tu ne sais pas encore si cette décision t'aidera ou aggravera ton état.")
         res = 20
     else:
-        print("Tu refuses de goûter une plante inconnue et poursuis tes recherches sans ce possible remède.")
+        print("Tu refuses de goûter une plante inconnue et poursuis tes recherches.")
         gameState["energie"] -= 10
         res = -1 if gameState["energie"] <= 0 else 21
     return res

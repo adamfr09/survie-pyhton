@@ -1,4 +1,3 @@
-from mort import mort
 from ASCII.ascii_peche_plage import ascii_peche_plage
 
 def page3(gameState: dict) -> int:
