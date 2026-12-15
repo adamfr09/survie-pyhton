@@ -13,7 +13,7 @@ def page1(gameState: dict) -> int:
     # Le jeu reprosose le choix jusqu'à ce que le joueur choisisse un chemin existant.
     choix: str = ""
     while choix not in ("1", "2"):
-        choix = input("> ")
+        choix = input("> ").strip()     #.strip() permet de supprimer les espaces avant ou après la saisie du choix pour éviterles erreurs de saisie.
         if choix not in ("1", "2"):
             print("Choix invalide. Saisis 1 ou 2.")
     if choix == "1":   

@@ -8,7 +8,7 @@ def page13(gameState: dict) -> int:
     print("1 - Chercher une plante dans la forêt  2 - Fouiller les débris rejetés par la tempête")
     choix: str = ""
     while choix not in ("1", "2"):
-        choix = input("> ")
+        choix = input("> ").strip()
         if choix not in ("1", "2"):
             print("Choix invalide. Saisis 1 ou 2.")
 

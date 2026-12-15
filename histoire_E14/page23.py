@@ -22,7 +22,7 @@ def page23(gameState: dict) -> int:
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
     if gameState["vie"] <= 0 or gameState["energie"] <= 0:
         res = -1
-    elif gameState.get("malade", False):  # retour en arriere car il n'y avait plus rien sur la page 14 apres certaines modifs. la page 14 repensente la mort a cuase de la tempete.
+    elif gameState.get("malade", False):  # retour en arrière car il n'y avait plus rien sur la page 14 après certaines modifs.
         res = 14
     else:
         res = 24

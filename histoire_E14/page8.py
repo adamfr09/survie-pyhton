@@ -15,7 +15,7 @@ def page8(gameState: dict) -> int:
         choix: str = ""
         while choix not in ("1", "2"):
             print("1 - Essayer d'allumer un feu  2 - Économiser tes forces et dormir")
-            choix = input("> ")
+            choix = input("> ").strip()
             if choix not in ("1", "2"):
                 print("Choix invalide. Saisis 1 ou 2.")
 
@@ -43,7 +43,7 @@ def page8(gameState: dict) -> int:
             choix: str = ""
             while choix not in ("1", "2"):
                 print("1 - Oui  2 - Non")
-                choix = input("> ")
+                choix = input("> ").strip()
                 if choix not in ("1", "2"):
                     print("Choix invalide. Saisis 1 ou 2.")
             if choix == "1":

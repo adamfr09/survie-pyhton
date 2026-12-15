@@ -6,7 +6,7 @@ def page15(gameState: dict) -> int:
     print("1 - Fouiller les débris  2 - Explorer les hauteurs de l'île")
     choix: str = ""
     while choix not in ("1", "2"):
-        choix = input("> ")
+        choix = input("> ").strip()
         if choix not in ("1", "2"):
             print("Choix invalide. Saisis 1 ou 2.")
     if choix == "1":

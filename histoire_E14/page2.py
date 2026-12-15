@@ -8,7 +8,7 @@ def page2(gameState: dict) -> int:
     print("1 - Construire un abri  2 - Fabriquer une canne à pêche")
     choix: str = ""
     while choix not in ("1", "2"):
-        choix = input("> ")
+        choix = input("> ").strip()
         if choix not in ("1", "2"):
             print("Choix invalide. Saisis 1 ou 2.")
     if choix == "1":
@@ -20,6 +20,6 @@ def page2(gameState: dict) -> int:
         gameState["inventaire"].append("canne à pêche")
         print("Tu fabriques une canne à pêche de fortune et attrapes un poisson. Tu gagnes de l'énergie, mais tu n'auras pas d'abri pour la nuit.")
         res = 3
-    print(f"Vie : {gameState['vie']}")
+    print(f"Vie : {gameState['vie']}")            #le f permet d'afficher ce qu'il y a entre crochets comme la valeur d'une variable.
     print(f"Énergie : {gameState['energie']}")
     return res

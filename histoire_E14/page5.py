@@ -8,9 +8,10 @@ def page5(gameState: dict) -> int:
         print("1 - Utiliser la fusée  2 - La conserver")
         choix: str = ""
         while choix not in ("1", "2"):
-            choix = input("> ")
+            choix = input("> ").strip()
             if choix not in ("1", "2"):
                 print("Choix invalide. Saisis 1 ou 2.")
+
         if choix == "1":
             print("Tu lances la fusée, mais le bateau ne semble pas l'avoir remarquée. Tu as perdu ton seul signal de détresse ; il faudra trouver un autre moyen d'être secouru.")
             gameState["inventaire"].remove("fusée de détresse")
