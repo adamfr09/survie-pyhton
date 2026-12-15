@@ -4,7 +4,7 @@ def page34(gameState: dict) -> int:
     res: int = -2
 
     print("=== NUIT 3 ===")
-    print("Tu passes la troisième nuit près de la mer, à l'écoute du ressac.")
+    print("Tu passes la troisième nuit près de la mer.")
     gameState["energie"] -= 10
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
 
