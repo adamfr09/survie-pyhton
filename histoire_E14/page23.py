@@ -1,4 +1,5 @@
 from OUTILS.mort import mort
+from ASCII.ascii_kit_soin import ascii_kit_soin
 
 def page23(gameState: dict) -> int:
     res: int = -2
@@ -14,6 +15,7 @@ def page23(gameState: dict) -> int:
             gameState["inventaire"].remove("kit_soin")
             gameState["malade"] = False
             gameState["vie"] += 20
+            ascii_kit_soin()
             print("Le traitement fonctionne : ta fièvre diminue et tu récupères des forces.")
         else:
             print("Dommage, tu n'as pas trouvé le kit de soin qui se trouvait sur l'île.")

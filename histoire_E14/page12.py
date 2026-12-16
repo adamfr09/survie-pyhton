@@ -17,6 +17,7 @@ def page12(gameState: dict) -> int:
         print("Dommage, tu n'as pas construit d'abri. Tu passes la nuit sous la pluie froide et le vent. Au matin, tu es malade et tu as perdu des points de vie.")
         gameState["malade"] = True    #utilisation d'un booléen pour indiquer le statut malade du joueur.
         gameState["vie"] -= 20
+        print("Attention, ton niveau de vie peut très vite dégringoler si tu ne ne fasi pas attention. Tu es en mauvaise posture...")
         res = 13
 
     if mort(gameState):

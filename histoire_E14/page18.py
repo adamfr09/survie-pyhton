@@ -1,8 +1,9 @@
 from OUTILS.mort import mort
-
+from ASCII.poste_observation import ascii_poste_observation
 def page18(gameState: dict) -> int:
     res: int = -2
     print("En montant sur les hauteurs de l'île, tu repères un ancien poste d'observation en bois.")
+    ascii_poste_observation()
     print("L'accès est en partie bloqué par d'épaisses lianes.")
     print("1 - Couper les lianes pour fouiller le poste  2 - Trouver un autre point d'observation")
     choix: str = ""
