@@ -1,3 +1,4 @@
+from ASCII.ascii_radeau import ascii_radeau
 def page30(gameState: dict) -> int:
     res: int = -2
     inventaire = gameState["inventaire"]
@@ -9,6 +10,7 @@ def page30(gameState: dict) -> int:
     else:
         gameState["inventaire"].append("radeau_solide")
         print("Tu as construit un radeau solide, il pourra flotter et te permettre de quitter l'île.")
+        ascii_radeau()
         if "carte_navigation" in inventaire:
             print("La carte de navigation trouvée dans le coffre t'aide à repérer les courants, et te sera sûrement très utile si tu tentes une traversée.")
         res = 32

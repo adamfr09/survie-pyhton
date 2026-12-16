@@ -1,10 +1,12 @@
 from OUTILS.mort import mort
+from ASCII.ascii_nuit_ile import ascii_nuit_ile
 
 def page34(gameState: dict) -> int:
     res: int = -2
 
     print("=== NUIT 3 ===")
     print("Tu passes la troisième nuit près de la mer.")
+    ascii_nuit_ile()
     gameState["energie"] -= 10
 
     if mort(gameState):

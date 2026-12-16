@@ -1,5 +1,5 @@
 from ASCII.ascii_traversee import ascii_traversee
-
+from ASCII.ascii_radeau_plage_ville import ascii_radeau_plage_ville
 
 def page39(gameState: dict) -> int:
     res: int = -2
@@ -10,6 +10,7 @@ def page39(gameState: dict) -> int:
         print("La carte trouvée dans le coffre t'aide à choisir une direction et à éviter les courants les plus dangereux.")
         ascii_traversee()
         print("Après une longue traversée, tu atteins enfin la côte, épuisé mais vivant.")
+        ascii_radeau_plage_ville()
         gameState["moyen_sortie"] = "radeau"
         res = 40
     elif "radeau_solide" in inventaire and "carte_navigation" not in inventaire:
@@ -25,4 +26,4 @@ def page39(gameState: dict) -> int:
         print("Tu n'as pas de radeau pour tenter la traversée.")
         res = 35
     return res
-# 1 seul chemin peut faire accéder à la victoire par le radeau.
+# 1 seul chemin peut faire accéder à la victoire par le radeau, car dans la vraie vie c'est dur a mon avis

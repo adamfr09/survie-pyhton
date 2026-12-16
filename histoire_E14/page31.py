@@ -1,3 +1,4 @@
+from ASCII.ascii_radeau_fragile import ascii_radeau_fragile
 def page31(gameState: dict) -> int:
     res: int = -2
     print("Avec un seul des deux outils, tu termines un radeau de fortune aux attaches fragiles.")
@@ -8,5 +9,6 @@ def page31(gameState: dict) -> int:
     else:
        gameState["inventaire"].append("radeau_fragile")
        print("Il pourra peut-être flotter, mais une traversée sera risquée. Réfléchis bien avant de te lancer")
+       ascii_radeau_fragile()
        res = 32
     return res
