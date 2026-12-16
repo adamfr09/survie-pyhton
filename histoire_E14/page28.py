@@ -12,7 +12,7 @@ def page28(gameState: dict) -> int:
     print("Tu repères rapidement les environs sur un petit schéma :")
     # Une boucle parcourt chaque rangée de la carte pour l'afficher.
     for rangee in carte_ile:
-        ligne: str = " | ".join(rangee)
+        ligne: str = rangee[0] + "|" + rangee[1]
         print(ligne)
 
     # Un indice collecté pendant l'aventure permet de comprendre le mécanisme .
