@@ -12,7 +12,7 @@ def page17(gameState: dict) -> int:
         gameState["inventaire"].append("carte_navigation")
         gameState["inventaire"].append("kit_soin")
     else:
-        print("Dommage, tu n'as pas trouvé la clé qui permet d'ouvrir ce coffre. Il reste verrouillé : tu ne peux pas récupérer son contenu qui aurait pu t'être bien utile.")
+        print("Dommage, tu ne possèdes pas la clé qui permet d'ouvrir ce coffre. Il reste verrouillé : tu ne peux pas récupérer son contenu.")
         gameState["energie"] -= 10 #fatigue pour fouiller les debris
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
     res = -1 if  gameState["vie"] <= 0 else 21 #autre methode pour decider de la suite de l'aventure en fonction des stats de l'avenure

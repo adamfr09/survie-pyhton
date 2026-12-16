@@ -4,7 +4,7 @@ from ASCII.ascii_traversee import ascii_traversee
 def page39(gameState: dict) -> int:
     res: int = -2
     print("=== LA TRAVERSÉE ===")
-    inventaire = gameState["inventaire"]
+    inventaire = gameState["inventaire"] # On pose cette variable pour simplifier le code, car on va l'utiliser plusieurs fois dans ce bloc.
     if "radeau_solide" in inventaire and "carte_navigation" in inventaire:
         print("Ton radeau solide tient bon sur les vagues. Tu prends le large.")
         print("La carte trouvée dans le coffre t'aide à choisir une direction et à éviter les courants les plus dangereux.")
@@ -25,4 +25,4 @@ def page39(gameState: dict) -> int:
         print("Tu n'as pas de radeau pour tenter la traversée.")
         res = 35
     return res
-#seul 1 chemin peut faire acceder a la victoire par le radeau, car on a voulu faire plus reel. c'est tres peu probable que qqun puisse s'echapper d'une ile grace à un radeau
+# 1 seul chemin peut faire accéder à la victoire par le radeau.

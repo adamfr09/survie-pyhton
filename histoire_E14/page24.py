@@ -6,8 +6,11 @@ def page24(gameState: dict) -> int:
     print("2 - Longer le littoral pour construire une embarcation")
     choix: str = ""
     while choix not in ("1", "2"):
-        choix = input("> ")
+        choix = input("> ").strip()
         if choix not in ("1", "2"):
             print("Choix invalide. Saisis 1 ou 2.")
-    res = 25 if choix == "1" else 26
+    if choix == "1":
+        res = 25
+    else:
+        res = 26
     return res

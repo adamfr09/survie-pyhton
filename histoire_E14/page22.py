@@ -2,7 +2,7 @@ def page22(gameState: dict) -> int:
     res: int = -2
     print("Il va bientôt faire nuit. Tu regagnes ton campement.")
     gameState["energie"] -= 10
-    if gameState.get("malade", False):
+    if gameState["malade"]:
         print("Dommage, tu es toujours malade. La descente te demande davantage d'efforts et te coûte des points de vie.")
         gameState["vie"] -= 10
 

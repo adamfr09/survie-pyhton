@@ -1,6 +1,3 @@
-from mort import mort
-# on a fait une fonction mort, qui verifie si le joueur a assez d'energie et de vie. on l'utilise dans les pages ou on perd de l'energie ou de la vie. 
-
 def page2(gameState: dict) -> int:
     res: int = -2
     print("         ")

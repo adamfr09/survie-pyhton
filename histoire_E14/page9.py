@@ -13,6 +13,6 @@ def page9(gameState: dict) -> int:
     print("Le soleil décline : tu rentres vers la plage pour la nuit.")
     res = 8
 
-    if mort(gameState) == -1:
+    if mort(gameState):   # Cette fonction permet de vérifier que le joueur a encore assez de vie pour continuer la partie. Si ce n'est pas le cas, le res est modifié pour conduire à la fin de la partie grâce au if.
         res = -1
     return res

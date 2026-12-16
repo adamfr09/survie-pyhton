@@ -2,18 +2,14 @@ def page30(gameState: dict) -> int:
     res: int = -2
     inventaire = gameState["inventaire"]
     print("À l'abri des vagues, tu termines ton radeau avec les cordes solides et le couteau.")
-    if "radeau_solide" not in inventaire:
-        inventaire.append("radeau_solide")
-    if "radeau_fragile" in inventaire:
-        inventaire.remove("radeau_fragile")
-
-    if "carte_navigation" in inventaire:
-        print("La carte de navigation trouvée dans le coffre t'aide à repérer les courants, et te sera surement très utile si tu tente une trversée")
-
-    gameState["energie"] -= 10
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
     if gameState["energie"] <= 0:
+        print("Tes efforts t'épuisent. Tu ne peux pas continuer.")
         res = -1
     else:
+        gameState["inventaire"].append("radeau_solide")
+        print("Tu as construit un radeau solide, il pourra flotter et te permettre de quitter l'île.")
+        if "carte_navigation" in inventaire:
+            print("La carte de navigation trouvée dans le coffre t'aide à repérer les courants, et te sera sûrement très utile si tu tentes une traversée.")
         res = 32
     return res

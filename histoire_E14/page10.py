@@ -9,6 +9,6 @@ def page10(gameState: dict) -> int:
     print("La nuit approche. Tu retournes au campement avec une information qui pourrait t'être utile.")
     res = 8
 
-    if mort(gameState) == -1:
+    if mort(gameState):
         res = -1
     return res

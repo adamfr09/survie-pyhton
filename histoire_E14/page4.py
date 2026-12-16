@@ -1,6 +1,4 @@
-from mort import mort
 from ASCII.ascii_abri_planches import ascii_abri_planches
-
 
 def page4(gameState: dict) -> int:
     res: int = -2

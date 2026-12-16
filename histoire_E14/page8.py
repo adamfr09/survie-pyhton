@@ -1,4 +1,3 @@
-from mort import mort
 from OUTILS.minijeu_feu import minijeu_feu
 from statut import statut
 from ASCII.ascii_feu_camp import ascii_feu_camp
@@ -50,7 +49,7 @@ def page8(gameState: dict) -> int:
                 gameState["energie"] +=20
                 gameState["inventaire"].remove("boîte de conserve")
                 print("Tu n'a pas de feu pour la réchauffer mais tu ouvres la boîte de conserve. Ce repas te redonne de l'énergie.") 
-        res = 12 #
+        res = 12 
 
     statut(gameState)
     return res
