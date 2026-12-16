@@ -1,4 +1,5 @@
 from ASCII.ascii_choix_parcours import ascii_choix_parcours
+import mort
 
 def page7(gameState: dict) -> int:
     res: int = -2
@@ -27,7 +28,8 @@ def page7(gameState: dict) -> int:
     else:
         print("Tu longes la plage. Le trajet est plus long et te coûte de l'énergie, mais tu évites les blessures et les dangers de la forêt.")
         gameState["energie"] -= 40
-        res = -1 if gameState["energie"] <= 0 else 10
+        res = 10
+        if mort(gameState):
+            res = -1
 
-    print("Vie :", gameState['vie'], "Énergie :", gameState['energie'])    
     return res

@@ -10,9 +10,6 @@ def page25(gameState: dict) -> int:
     else:
         print("Dommage, tu n'as pas de chaussures : les pierres coupantes te ralentissent et te blessent.")
         gameState["vie"] -= 15
-        print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
-        if gameState["vie"] <= 0:
-            res = -1
 
     if res == -2:    # On a rajouté ce morceau après, pour rajouter un choix. res est initialisé à -2, donc si on est encore à -2, c'est que le joueur n'est pas mort au début de la page.
         print("Tu arrives à un point où le chemin se divise en deux passages.")

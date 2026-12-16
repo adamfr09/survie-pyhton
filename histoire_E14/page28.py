@@ -24,6 +24,6 @@ def page28(gameState: dict) -> int:
         gameState["energie"] -= 10
     res = 29    
 
-    if mort(gameState) == True:
+    if mort(gameState):
         res = -1
     return res

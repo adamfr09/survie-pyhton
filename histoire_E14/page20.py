@@ -1,3 +1,5 @@
+from mort import mort
+
 def page20(gameState: dict) -> int:
     res: int = -2
     if "plante_sûre" in gameState["inventaire"]:
@@ -8,6 +10,9 @@ def page20(gameState: dict) -> int:
         print("Dommage, tu as fait le mauvais choix. La plante etait toxique : tu tombes malade et ton état s'aggrave.")
         gameState["malade"] = True
         gameState["vie"] -= 35
+    res = 21
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
-    res = -1 if gameState["energie"] <= 0 or gameState["vie"] <= 0 else 21
+
+    if mort(gameState):
+        res = -1
     return res

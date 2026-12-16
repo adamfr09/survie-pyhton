@@ -1,3 +1,5 @@
+from mort import mort
+
 def page18(gameState: dict) -> int:
     res: int = -2
     print("En montant sur les hauteurs de l'île, tu repères un ancien poste d'observation en bois.")
@@ -18,10 +20,13 @@ def page18(gameState: dict) -> int:
         else:
             print("Dommage, tu n'as pas de couteau pour couper les lianes. Tu essaie des les enlever à la mains mais tu te blesse. Le poste reste inaccessible et tu repars bredouille.")
             gameState["energie"] -= 10
-            res = -1 if gameState["energie"] <= 0 else 21
+            res = 21
     else:
         print("Tu marche un peu, tu te griffe dasn les ronces, mais tu arrive à observer les courants et les reliefs. Tu notes quelques repères utiles.")
         gameState["inventaire"].append("indice_relief")
         gameState["energie"] -= 10
-        res = -1 if gameState["energie"] <= 0 else 22
+        res = 22
+    
+    if mort(gameState):
+        res = -1
     return res

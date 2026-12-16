@@ -7,11 +7,11 @@ def mort(gameState: dict) -> bool:
         print("Vie : 0 , Énergie : 0")
         print("Tu n'as plus de vie ni d'énergie. La partie est terminée.")
         res = True
-    elif vie<= 0:
+    elif vie<= 0 and energie > 0:
        print("Vie : 0")
        print("Tu n'as plus de vie. La partie est terminée.")
        res = True
-    elif energie <= 0:
+    elif energie <= 0 and vie > 0:
         print("Vie :", vie,  "Énergie :", energie)
         print("Tu n'as plus assez d'énergie pour continuer. La partie est terminée.")
         res = True

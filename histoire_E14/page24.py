@@ -9,6 +9,7 @@ def page24(gameState: dict) -> int:
         choix = input("> ").strip()
         if choix not in ("1", "2"):
             print("Choix invalide. Saisis 1 ou 2.")
+
     if choix == "1":
         res = 25
     else:

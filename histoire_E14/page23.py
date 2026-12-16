@@ -1,3 +1,5 @@
+from mort import mort
+
 def page23(gameState: dict) -> int:
     res: int = -2
     print("=== DEUXIÈME NUIT ===")
@@ -17,12 +19,11 @@ def page23(gameState: dict) -> int:
             print("Dommage, tu n'as pas trouvé le kit de soin qui se trouvait sur l'île.")
             print("Sans traitement, ton état s'aggrave pendant la nuit.")
             gameState["vie"] -= 20
-    print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
 
-    if gameState["vie"] <= 0 or gameState["energie"] <= 0:
-        res = -1
-    elif gameState["malade"]:  # retour en arrière car il n'y avait plus rien sur la page 14 après certaines modifs.
+    if gameState["malade"]:   # retour en arrière car il n'y avait plus rien sur la page 14 après certaines modifs.
         res = 14
+    elif mort(gameState):  
+        res = -1
     else:
         res = 24
     return res

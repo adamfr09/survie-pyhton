@@ -14,7 +14,8 @@ def page4(gameState: dict) -> int:
     if choix == "1":
         gameState["energie"] -= 5
         gameState["vie"] += 20
-        print(f"Tu te reposes à l'abri et récupères des forces. Énergie : {gameState['energie']} | Vie : {gameState['vie']}")
+        print("Tu te reposes à l'abri et récupères des forces.") 
+        print(f"Énergie : {gameState['energie']} | Vie : {gameState['vie']}")
         res = 8
     elif choix == "2":
         print("Tu quittes le campement pour aller explorer l'île. Tu devras retrouver ton chemin avant la nuit.")
