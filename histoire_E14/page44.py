@@ -1,12 +1,16 @@
 def page44(gameState: dict) -> int:
     res: int = -2
-    print("Tu partages tes observations avec le capitaine.")
-    if "carte_navigation" in gameState["inventaire"]:
-        print("La carte retrouvée dans le coffre complète tes explications. L'équipage pourra mieux repérer cette zone.")
-    if "indice_cote" in gameState["inventaire"] or "indice_maree" in gameState["inventaire"] or "indice_relief" in gameState["inventaire"]:
-        print("Tes différents repères permettent de décrire plusieurs endroits importants de l'île.")
-    else:
-        print("Même sans notes précises, ton témoignage aidera les marins à connaître les difficultés de cette zone.")
-    gameState["informations_transmises"] = True
-    res = 46
+    print("Les gens ne te croient pas car tu a mal raconté.")
+    while choix not in ("1", "2"):
+            print("1 - Tu fais un meeting d'IMAMI, pour qu'il se passe queelque chose.")
+            print("2 - Tu improvises un spectacle de magie.")
+            choix = input("> ").strip()
+            if choix not in ("1", "2"):
+                print("Choix invalide. Saisis 1 ou 2.")
+    
+            if choix == "1":
+                res = 48
+            else:
+                res = 47
+   
     return res

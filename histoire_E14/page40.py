@@ -1,6 +1,6 @@
 def page40(gameState: dict) -> int:
     res: int = -2
-    print("=== JOUR 5 — APRÈS LE SAUVETAGE ===")
+    print("=== JOUR 5 — APRÈS LE SAUVETAGE ===")#a partir d'ici, c'est pour rigoler
     print("Le danger est enfin derrière toi, et tu regardes l'île s'éloigner. ")
     print("1 - Raconter ton histoire à l'équipage")
     print("2 - Faire un cahier de vacances IMAMI qui traine sur le bureau du capitaine")
