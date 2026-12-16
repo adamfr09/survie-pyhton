@@ -6,14 +6,25 @@ def page28(gameState: dict) -> int:
 
     # La carte est une liste de listes : chaque sous-liste représente une partie de l'île. On s'est aidé de l'ia pour faire cette liste de liste
     carte_ile: list[list[str]] = [
-        ["Plage", "Forêt"],
-        ["Crique", "Falaise"],
+        ["~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
+        ["~", "~", "~", "=", "=", "=", "=", "=", "=", "=", "=", "~", "~"],
+        ["~", "~", "=", "=", "#", "#", "#", "#", "#", "#", "=", "=", "~"],
+        ["~", "=", "=", "#", "#", "#", "#", "#", "#", "#", "#", "=", "~"],
+        ["~", "=", "=", "#", "#", "#", "#", "#", "#", "#", "#", "=", "~"],
+        ["~", "=", "=", "#", "#", "#", "#", "#", "#", "#", "#", "=", "~"],
+        ["~", "=", "=", "#", "#", "#", "#", "#", "#", "#", "#", "^", "~"],
+        ["~", "=", "=", "=", "#", "#", "^", "^", "^", "^", "^", "~", "~"],
+        ["~", "~", "=", "=", "=", "=", "=", "^", "^", "^", "~", "~", "~"],
+        ["~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~", "~"],
     ]
     print("Tu repères rapidement les environs sur un petit schéma :")
     # Une boucle parcourt chaque rangée de la carte pour l'afficher.
     for rangee in carte_ile:
-        ligne: str = rangee[0] + "|" + rangee[1]
+        ligne: str = " "
+        for case in rangee:
+            ligne += case
         print(ligne)
+    print("Légende : ~  Mer | = Plage | # Forêt | ^ Falaise ")
 
     # Un indice collecté pendant l'aventure permet de comprendre le mécanisme .
     if "indice_cote" in gameState["inventaire"] or "indice_maree" in gameState["inventaire"] or "indice_relief" in gameState["inventaire"]:
