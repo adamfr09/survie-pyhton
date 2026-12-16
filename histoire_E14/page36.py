@@ -9,6 +9,6 @@ def page36(gameState: dict) -> int:
         print("Le feu que tu as préparé produit une colonne de fumée visible depuis le large. Tu dois maintenant attendre qu'un bateau la remarque.")
         res = 37
     else:
-        print("Dommage, ton matériel ne permet pas de produire un signal assez visible. Personne ne semble te repérer.") #c'est un cas ou le joueur n'a vraiment pas grand chose, on lui dis qu'il-y-a quand meme un petit feu, pour avoir du suspense.
+        print("Dommage, ton matériel ne permet pas de produire un signal assez visible. Personne ne semble te repérer.")
         res = 38
     return res

@@ -2,7 +2,7 @@ def page35(gameState: dict) -> int:
     res: int = -2
     inventaire: list = gameState["inventaire"]
 
-    # Ces variables sont nécessaires car en passant par la page 28, sans passer par la page 27. Dans ce cas , le joueur peut avoir une fusée de détresse sans avoir signal_pret.
+    # Ces variables sont nécessaires car en passant par la page 28, sans passer par la page 27, le joueur peut avoir une fusée de détresse sans avoir signal_pret.
     peut_signal: bool = "fusée de détresse" in inventaire or ("briquet" in inventaire and "signal_pret" in inventaire)
     peut_tenter_radeau: bool = "radeau_solide" in inventaire or "radeau_fragile" in inventaire
 
@@ -18,16 +18,18 @@ def page35(gameState: dict) -> int:
     else:
         choix: str = ""  # On demande le choix, mais on verifie bien que c'est possible en fonction de notre inventaire.
         while res == -2:
-            print("1 - Envoyer un signal de détresse (si tu as une fusée de détresse ou un briquet et un signal prêt)") #ici ,les choix sont differents selon l'inventaire, mais on ne bloque pas le joueur, il peut choisir un choix impossible, mais le bloc suivant lui fait comprendre qu'il ne peut pas le faire.
+            print("1 - Envoyer un signal de détresse (si tu as une fusée de détresse ou un briquet et un signal prêt)") #ici ,les choix sont différents selon l'inventaire, mais on ne bloque pas le joueur. Il peut choisir un choix impossible, mais le bloc suivant lui fait comprendre qu'il ne peut pas le faire.
             print("2 - Prendre la mer sur ton embarcation (si tu as un radeau solide ou fragile)")
             choix = input("> ").strip()
+            if choix not in ("1", "2"):
+                print("Choix invalide. Saisis 1 ou 2.")
 
             if choix == "1":
                 if peut_signal:
                     print("Tu as le matériel nécessaire. Tu te prépares à envoyer ton signal.")
                     res = 36
                 else:
-                    print("Tu ne disposes pas du matériel nécessaire pour cette solution.") #on ne retourne pas de res, les res rest -2 donc le joueur doit refaire son choix grâce à la boucle while. 
+                    print("Tu ne disposes pas du matériel nécessaire pour cette solution.") #on ne modifie pas le res, le res reste -2 donc le joueur doit refaire son choix grâce à la boucle while. 
             elif choix == "2":
                 if peut_tenter_radeau:
                     print("Tu prends place sur ton embarcation et te prépares à partir.")

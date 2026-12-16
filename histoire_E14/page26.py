@@ -6,11 +6,11 @@ def page26(gameState: dict) -> int:
     couteau: bool = "couteau" in inventaire
 
     if cordes and couteau:
-        print("Tu as les cordes et le couteau : tu peux construire un radeau solide. Cela te coute de l'énergie.")
+        print("Tu as les cordes et le couteau : tu peux construire un radeau solide. Cela te coûte de l'énergie.")
         gameState["energie"] -= 10
         res = 30
     elif cordes or couteau:
-        print("Tu n'as pas les deux objets nécessaires. Tu peux seulement construire un radeau fragile. Cela te coute de l'énergie.")
+        print("Tu n'as pas les deux objets nécessaires. Tu peux seulement construire un radeau fragile. Cela te coûte de l'énergie.")
         gameState["energie"] -= 10
         res = 31
     else:
