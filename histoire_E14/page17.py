@@ -1,6 +1,6 @@
 from OUTILS.mort import mort
 from ASCII.ascii_coffre import ascii_coffre
-
+from OUTILS.confort_jeu import passer_suite
 
 def page17(gameState: dict) -> int:
     res: int = -2
@@ -12,6 +12,7 @@ def page17(gameState: dict) -> int:
         gameState["inventaire"].append("carte_navigation")
         gameState["inventaire"].append("kit_soin")
     else:
+        passer_suite()
         print("Dommage, tu ne possèdes pas la clé qui permet d'ouvrir ce coffre. Il reste verrouillé : tu ne peux pas récupérer son contenu.")
         gameState["energie"] -= 10 #fatigue pour fouiller les debris
     res = 21

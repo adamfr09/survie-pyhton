@@ -19,6 +19,6 @@ def menu() -> dict:
     }
     print("Bienvenue,", nom, "! Après un naufrage, tu échoues sur une île inconnue. Tu es épuisé et tu n'as presque plus de réserves. Il va falloir t'organiser pour survivre.")
     print("Sur cette île, chaque action que tu fais te coûte de l'énergie et parfois de la vie. Il faudra donc faire attention à tes choix pour ne pas mourir avant d'avoir trouvé un moyen de quitter l'île.")
-    print("Economise toi, tout en te protegant et cherchant à quitter l'île. Bonne chance !")
+    print("Economise toi, tout en te protégeant et cherchant à quitter l'île. Bonne chance !")
     statut(gameState)
     return gameState

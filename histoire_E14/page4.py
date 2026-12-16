@@ -2,6 +2,7 @@ from ASCII.ascii_abri_planches import ascii_abri_planches
 
 def page4(gameState: dict) -> int:
     res: int = -2
+    print("            ")
     ascii_abri_planches()
     print("Ton abri est terminé. La construction t'a demandé beaucoup d'énergie. Préfères-tu te reposer ou partir explorer l'île ?")
     print("1 - Se reposer  2 - Explorer l'île")

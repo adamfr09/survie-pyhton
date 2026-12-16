@@ -8,8 +8,7 @@ def page1(gameState: dict) -> int:
     print("             ")
     print(f"{gameState['nom']}, tu te retrouves au milieu de la plage, entouré de débris. Le naufrage vient de se produire. Tu dois agir rapidement pour préparer ta survie.")
     print("1 - Fouiller les bagages  2 - Fouiller les affaires des victimes")
-    
-   
+      
     choix: str = ""
     while choix not in ("1", "2"):
         choix = input("> ").strip()     #.strip() permet de supprimer les espaces avant ou après la saisie du choix pour éviter les erreurs de saisie.

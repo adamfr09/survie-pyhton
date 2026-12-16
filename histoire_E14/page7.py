@@ -1,8 +1,10 @@
 from ASCII.ascii_choix_parcours import ascii_choix_parcours
 from OUTILS.mort import mort
+from OUTILS.confort_jeu import passer_suite
 
 def page7(gameState: dict) -> int:
     res: int = -2
+    passer_suite()
     print("Après avoir marché un long moment, tu réalises que tu t'es trop éloigné.")
     print("Pour rejoindre le campement, tu peux traverser la forêt ou longer la plage.")
     ascii_choix_parcours()

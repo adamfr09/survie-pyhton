@@ -1,6 +1,8 @@
 from ASCII.ascii_radeau_fragile import ascii_radeau_fragile
 def page31(gameState: dict) -> int:
     res: int = -2
+    passer_suite()
+    
     print("Avec un seul des deux outils, tu termines un radeau de fortune aux attaches fragiles.")
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
     if gameState["energie"] <= 0:

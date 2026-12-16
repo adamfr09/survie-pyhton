@@ -2,6 +2,8 @@ from ASCII.ascii_fusée_detresse import ascii_fusee_detresse
 from ASCII.ascii_feu_camp_fumee import ascii_feu_camp_fumee
 def page36(gameState: dict) -> int:
     res: int = -2
+    passer_suite()
+    
     print("Tu déclenches ton signal en direction du large et tu regardes l'horizon.")
     if "fusée de détresse" in gameState["inventaire"]:
         gameState["inventaire"].remove("fusée de détresse")

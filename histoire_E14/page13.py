@@ -16,6 +16,5 @@ def page13(gameState: dict) -> int:
         print("Malgré ta faiblesse, tu entres dans la forêt à la recherche de quoi te soigner.")
         res = 16
     else:
-        print("Tu avances sur la plage. Parmi les débris, tu aperçois un coffre fermé.")
         res = 17
     return res

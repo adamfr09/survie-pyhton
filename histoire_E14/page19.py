@@ -1,7 +1,7 @@
 def page19(gameState: dict) -> int:
     res: int = -2
     if "plante_sûre" in gameState["inventaire"]:
-        print("Tu as observé la plante, mais tu ne peux pas être sur de sa nature à partir de ces seuls indices.")
+        print("Tu as observé la plante, mais tu ne peux pas être sûr de sa nature à partir de ces seuls indices.")
         print("1 - Prendre le risque de la manger  2 - Ne pas y toucher et poursuivre ton chemin")
         print("1 - Oui  2 - Non")
         choix: str = ""

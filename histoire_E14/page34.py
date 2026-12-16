@@ -3,6 +3,7 @@ from ASCII.ascii_nuit_ile import ascii_nuit_ile
 
 def page34(gameState: dict) -> int:
     res: int = -2
+    passer_suite()
 
     print("=== NUIT 3 ===")
     print("Tu passes la troisième nuit près de la mer.")

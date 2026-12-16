@@ -1,9 +1,13 @@
 from ASCII.abri_soleil import ascii_abri_soleil
+from OUTILS.confort_jeu import passer_suite
+
 def page15(gameState: dict) -> int:
     res: int = -2
+    passer_suite()
+
     print("=== JOUR 2 ===")
     print("Le soleil revient après la tempête. Grâce à ton abri, tu as passé la nuit au sec et évité de tomber malade.")
-    ascii_abri_soleil
+    ascii_abri_soleil()
     print("La mer agitée a rejeté de nouveaux débris.")
     print("1 - Fouiller les débris  2 - Explorer les hauteurs de l'île")
     choix: str = ""
@@ -15,6 +19,6 @@ def page15(gameState: dict) -> int:
         print("Tu consacres ton temps à fouiller le rivage parmi les débris.")
         res = 17
     else:
-        print("Tu penses que les débris derrière toi sont inutiles et part marcher")
+        print("Tu penses que les débris derrière toi sont inutiles et pars marcher")
         res = 18
     return res
