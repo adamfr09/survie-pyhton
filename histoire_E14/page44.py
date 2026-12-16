@@ -1,5 +1,6 @@
 def page44(gameState: dict) -> int:
     res: int = -2
+    choix: str = ""
     print("Les gens ne te croient pas car tu as mal raconté.")
     while choix not in ("1", "2"):
             print("1 - Tu fais un meeting d'IMAMI, pour qu'il se passe quelque chose.")
