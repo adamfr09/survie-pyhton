@@ -6,10 +6,10 @@ def page22(gameState: dict) -> int:
     passer_suite()
 
     print("Il va bientôt faire nuit. Tu regagnes ton campement.")
-    gameState["energie"] -= 10
+    gameState["energie"] -= 5
     if gameState["malade"]:
         print("Dommage, tu es toujours malade. La descente te demande davantage d'efforts et te coûte des points de vie.")
-        gameState["vie"] -= 10
+        gameState["vie"] -= 7
     else:
         print("Tu regagnes le campement sans difficulté, tu dépenses juste un peu d'énergie.")
     res = 23

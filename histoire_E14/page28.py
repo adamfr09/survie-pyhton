@@ -33,7 +33,7 @@ def page28(gameState: dict) -> int:
         gameState["inventaire"].append("acces_debloque")
     else:
         print("Dommage, tu n'as recueilli aucun indice sur l'île. Tu ne comprends pas le mécanisme et perds du temps à l'examiner.")
-        gameState["energie"] -= 10
+        gameState["energie"] -= 7
     res = 29    
 
     if mort(gameState):

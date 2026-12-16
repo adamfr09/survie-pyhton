@@ -15,7 +15,7 @@ def page19(gameState: dict) -> int:
             res = 20
         else:
             print("Tu refuses de goûter une plante inconnue et poursuis tes recherches.")
-            gameState["energie"] -= 10
+            gameState["energie"] -= 7
             res = 21
             if gameState["energie"] <= 0:  #Ici il n'y a que l'énergie qui est impactée donc pas besoin d'utiliser la fonction mort.
                 print("Tu es trop fatigué pour continuer et tu t'effondres sur le sol.")

@@ -21,15 +21,15 @@ def page7(gameState: dict) -> int:
             print("Tes chaussures te protègent des pierres et des épines. Tu rejoins le campement sans te blesser.")
         else:
             print("Dommage, tu n'as pas de chaussures. Le passage dans la forêt te blesse et te fait perdre beaucoup de vie.")
-            gameState["vie"] -= 50
-        gameState["energie"] -= 40
+            gameState["vie"] -= 30
+        gameState["energie"] -= 30
         if gameState["vie"] <= 0 or gameState["energie"] <= 0:      #Autre méthode que la fonction mort pour vérifier que le joueur est encore en vie
             res = 11
         else:
             res = 9
     else:
         print("Tu longes la plage. Le trajet est plus long et te coûte de l'énergie, mais tu évites les blessures et les dangers de la forêt.")
-        gameState["energie"] -= 40
+        gameState["energie"] -= 30
         res = 10
         if mort(gameState):
             res = -1

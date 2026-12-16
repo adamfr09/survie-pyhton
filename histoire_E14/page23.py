@@ -8,7 +8,7 @@ def page23(gameState: dict) -> int:
 
     print("=== DEUXIÈME NUIT ===")
     print("La nuit tombe sur l'île. Tu essaies de reprendre des forces avant le lendemain.")
-    gameState["energie"] -= 10
+    gameState["energie"] -= 7
 
     # On utilise le kit de soin. Il soigne de la maladie de la tempete et de la plante si elle était toxique.
 
@@ -24,7 +24,7 @@ def page23(gameState: dict) -> int:
         else:
             print("Dommage, tu n'as pas trouvé le kit de soin qui se trouvait sur l'île.")
             print("Sans traitement, ton état s'aggrave pendant la nuit.")
-            gameState["vie"] -= 20
+            gameState["vie"] -= 15
 
     if gameState["malade"]:   # retour en arrière car il n'y avait plus rien sur la page 14 après certaines modifs.
         res = 14

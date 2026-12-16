@@ -13,7 +13,7 @@ def page29(gameState: dict) -> int:
         gameState["energie"] -= 5
     else:
         print("Tu dois contourner les rochers pour rejoindre le campement.")
-        gameState["energie"] -= 10
+        gameState["energie"] -= 7
     print(f"Vie : {gameState['vie']} | Énergie : {gameState['energie']}")
     res = 33
 

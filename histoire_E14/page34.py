@@ -8,7 +8,7 @@ def page34(gameState: dict) -> int:
     print("=== NUIT 3 ===")
     print("Tu passes la troisième nuit près de la mer.")
     ascii_nuit_ile()
-    gameState["energie"] -= 10
+    gameState["energie"] -= 7
 
     if mort(gameState):
         res = -1

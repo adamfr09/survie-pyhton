@@ -1,6 +1,7 @@
 """
-ascii_vue_hauteur_horizon : vue dégagée en hauteur vers l'horizon,
-encadrée d'arbres sur les côtés avec landes, herbes hautes et mer au loin.
+ascii_vue_hauteur_horizon : vue fixe depuis le sommet de l'île avec une large
+vue dégagée vers l'horizon, encadrée d'arbres sur les côtés et d'un point haut
+bien visible de loin.
 
 Nécessite un terminal qui gère les couleurs ANSI (terminal Windows, VS Code,
 Linux, macOS). Sinon (IDLE, Thonny...), une version texte simple est affichée.
@@ -10,32 +11,31 @@ import os
 import sys
 
 # Couleurs (R, V, B) :
-# 0 = ciel bleu, 1 = nuages / brume claire d'horizon, 2 = eau lointaine,
-# 3 = feuillage sombre des arbres, 4 = feuillage clair des arbres,
-# 5 = pente / lande vert-doré, 6 = herbes hautes / rebord en hauteur
+# 0 = ciel bleu, 1 = nuages / horizon clair, 2 = mer lointaine, 3 = reflets sur l'eau,
+# 4 = feuillage sombre / roche sombre, 5 = feuillage clair / pente dorée / repère,
+# 6 = herbes hautes / sommet de l'île
 PALETTE: list[tuple[int, int, int]] = [
-    (48, 92, 156),
+    (46, 88, 152),
     (196, 214, 232),
-    (44, 108, 168),
-    (24, 66, 36),
-    (68, 128, 54),
+    (36, 98, 158),
+    (76, 152, 204),
+    (26, 68, 38),
     (124, 152, 62),
-    (152, 168, 72),
+    (148, 166, 70),
 ]
 
 LARGEUR: int = 72
 HAUTEUR: int = 36  # 18 lignes dans le terminal avec '▀'
 
 VERSION_SIMPLE: str = """
-    /\\                                                                /\\
-   /  \\        .  ~   .        .     ~      .       .    ~         /  \\
-  /    \\   ~~     .      ~~     .       ~~     .      ~~     ~~   /    \\
- /      \\  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  /      \\
-/________\\  --  --   --    --    --    --    --    --    --   --  /________\\
-  |    |    \\/   \\/    \\/    \\/    \\/    \\/    \\/    \\/    \\/   \\/   |    |
-  |    |   /  \\ /  \\  /  \\  /  \\  /  \\  /  \\  /  \\  /  \\  /  \\ /  \\ |    |
-  |    |  /____/____\\/____\\/____\\/____\\/____\\/____\\/____\\/____\\/____\\|    |
-  |    |  |                                                         |    |
+    /\\         .  ~   .        .     ~      .       .    ~         /\\
+   /  \\    ~~     .      ~~     .       ~~     .      ~~     ~~   /  \\
+  /    \\ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ /    \\
+ /      \\  --  --   --    --    --    --    --    --   --    --  /      \\
+/________\\   \\/   \\/    \\/    \\/    \\/    \\/    \\/    \\/   \\/   \\/ /________\\
+  |    |   /  \\ /  \\  /  \\  /  \\  /  \\  /  \\  /  \\  /  \\  /  \\ |    |
+  |    |  /____/____\\/____\\/____\\/____\\/____\\/____\\/____\\/____\\|    |
+  |    |  |______________________________________________________|    |
 """
 
 
@@ -63,28 +63,26 @@ RESET: str = "\033[0m"
 
 
 def _est_arbre_gauche(x: int, y: int) -> int:
-    """Retourne l'indice de couleur (3 ou 4) si (x, y) est sur l'arbre gauche, sinon -1."""
+    """Retourne l'indice de couleur (4 ou 5) si (x, y) est sur l'arbre gauche, sinon -1."""
     if y > 22:
         return -1
-    # Silhouette irrégulière de conifère à gauche
     bord_droit: int = 15 - (y // 5) + ((y * 3 + x) % 3) - 1
     if x <= bord_droit:
         if (x + y * 2) % 4 == 0:
-            return 4
-        return 3
+            return 5
+        return 4
     return -1
 
 
 def _est_arbre_droit(x: int, y: int) -> int:
-    """Retourne l'indice de couleur (3 ou 4) si (x, y) est sur l'arbre droit, sinon -1."""
+    """Retourne l'indice de couleur (4 ou 5) si (x, y) est sur l'arbre droit, sinon -1."""
     if y > 24:
         return -1
-    # Silhouette irrégulière d'arbre à droite
     bord_gauche: int = 56 + (y // 4) - ((y * 5 + x) % 3)
     if x >= bord_gauche:
         if (x * 2 + y) % 4 == 0:
-            return 4
-        return 3
+            return 5
+        return 4
     return -1
 
 
@@ -95,33 +93,31 @@ def construire_grille() -> list[list[int]]:
     for y in range(HAUTEUR):
         ligne: list[int] = []
         for x in range(LARGEUR):
-            # Base : ciel supérieur bleu (0), nuages/brume d'horizon (1), eau (2), landes (5), herbes hautes (6)
             if y < 11:
-                # Quelques nuages légers en altitude
-                motif_nuage: bool = ((x + y * 5) % 19 < 4) and (y in (2, 3, 7, 8))
-                pixel: int = 1 if motif_nuage else 0
+                nuage: bool = ((x + y * 5) % 19 < 4) and (y in (2, 3, 7, 8))
+                pixel: int = 1 if nuage else 0
             elif y < 15:
-                # Brume claire juste au-dessus de l'horizon
                 pixel = 1 if (y == 14 or (x + y * 3) % 7 != 0) else 0
-            elif y < 18:
-                # Bande d'eau lointaine à l'horizon
-                pixel = 2
-            elif y < 25:
-                # Pente / lande en contrebas avec touches vertes et dorées
-                vague_pente: int = 21 + ((x // 8) % 2) - ((y + x // 5) % 2)
+            elif y < 21:
+                if (x + y * 3) % 9 == 0 and y in (16, 19):
+                    pixel = 3
+                else:
+                    pixel = 2
+            elif y < 26:
+                vague_pente: int = 22 + ((x // 8) % 2) - ((y + x // 5) % 2)
                 if y < vague_pente:
                     pixel = 5 if (x + y) % 3 != 0 else 6
                 else:
                     pixel = 6 if (x * 2 + y) % 3 != 0 else 5
             else:
-                # Premier plan en hauteur : herbes hautes et rebord d'altitude
-                brin_haut: int = 25 + ((x * 3 + y) % 4)
+                brin_haut: int = 26 + ((x * 3 + y) % 3)
                 if y < brin_haut:
                     pixel = 6
+                elif (x + y * 2) % 5 == 0:
+                    pixel = 5
                 else:
-                    pixel = 5 if (x + y) % 5 == 0 else 6
+                    pixel = 6
 
-            # Superposition des arbres sur les côtés
             arbre_g: int = _est_arbre_gauche(x, y)
             if arbre_g != -1:
                 pixel = arbre_g
@@ -136,7 +132,7 @@ def construire_grille() -> list[list[int]]:
     return grille
 
 
-def rendre_vue() -> list[str]:
+def rendre_vue_hauteur_horizon() -> list[str]:
     """Convertit la grille en lignes ANSI avec '▀'."""
     grille: list[list[int]] = construire_grille()
     lignes: list[str] = []
@@ -151,13 +147,13 @@ def rendre_vue() -> list[str]:
 
 
 def ascii_vue_hauteur_horizon() -> None:
-    """Affiche une vue dégagée en hauteur vers l'horizon."""
+    """Affiche une vue dégagée en hauteur vers l'horizon depuis l'île."""
     if not couleurs_disponibles():
         print(VERSION_SIMPLE)
         return
 
     print()
-    print("\n".join(rendre_vue()))
+    print("\n".join(rendre_vue_hauteur_horizon()))
     print()
 
 
