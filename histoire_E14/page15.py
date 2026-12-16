@@ -1,7 +1,9 @@
+from ASCII.abri_soleil import ascii_abri_soleil
 def page15(gameState: dict) -> int:
     res: int = -2
     print("=== JOUR 2 ===")
     print("Le soleil revient après la tempête. Grâce à ton abri, tu as passé la nuit au sec et évité de tomber malade.")
+    ascii_abri_soleil
     print("La mer agitée a rejeté de nouveaux débris.")
     print("1 - Fouiller les débris  2 - Explorer les hauteurs de l'île")
     choix: str = ""

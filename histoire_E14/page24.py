@@ -1,7 +1,9 @@
+from ASCII.ascii_falaise_ou_littoral import ascii_falaise_ou_littoral
 def page24(gameState: dict) -> int:
     res: int = -2
     print("=== JOUR 3 ===")
     print("Troisième matin de survie sur l'île. Tu dois choisir une stratégie pour tenter de quitter l'île.")
+    ascii_falaise_ou_littoral()
     print("1 - Rejoindre la falaise pour préparer un signal de détresse")
     print("2 - Longer le littoral pour construire une embarcation")
     choix: str = ""
