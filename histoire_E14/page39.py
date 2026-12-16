@@ -1,8 +1,10 @@
 from ASCII.ascii_traversee import ascii_traversee
-
+from OUTILS.confort_jeu import passer_suite
 
 def page39(gameState: dict) -> int:
     res: int = -2
+    passer_suite()
+
     print("=== LA TRAVERSÉE ===")
     inventaire = gameState["inventaire"] # On pose cette variable pour simplifier le code, car on va l'utiliser plusieurs fois dans ce bloc.
     if "radeau_solide" in inventaire and "carte_navigation" in inventaire:
@@ -13,7 +15,7 @@ def page39(gameState: dict) -> int:
         gameState["moyen_sortie"] = "radeau"
         res = 40
     elif "radeau_solide" in inventaire and "carte_navigation" not in inventaire:
-        print("Ton radeau tient bon, mais sans carte tu te perds en mer. Par miracle, tu arrives à faire demi-tour et à regagner ton ile.")
+        print("Ton radeau tient bon, mais sans carte tu te perds en mer. Par miracle, tu arrives à faire demi-tour et à regagner ton île.")
         print("Tu échoues dans ta tentative de traversée. Tu peux encore essayer d'envoyer un signal de détresse.")
         res = 35
     elif "radeau_fragile" in inventaire:

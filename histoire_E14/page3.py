@@ -11,11 +11,12 @@ def page3(gameState: dict) -> int:
         choix = input("> ").strip()
         if choix not in ("1", "2"):
             print("Choix invalide. Saisis 1 ou 2.")
+            
     if choix == "1":
         gameState["energie"] += 10
         if "stock_poissons" not in gameState["inventaire"]:
             gameState["inventaire"].append("stock_poissons")
-        print("Tu attrapes plusieurs poissons et en garde pour plus tard. Tu récupères de l'énergie et auras un repas pour la nuit si tu allume un feu.")
+        print("Tu attrapes plusieurs poissons et en gardes pour plus tard. Tu récupères de l'énergie et auras un repas pour la nuit si tu allumes un feu.")
         res = 5
     else:
         gameState["energie"] -= 5

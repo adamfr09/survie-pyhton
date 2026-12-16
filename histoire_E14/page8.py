@@ -1,11 +1,12 @@
 from OUTILS.minijeu_feu import minijeu_feu
 from OUTILS.statut import statut
 from ASCII.ascii_feu_camp import ascii_feu_camp
-
+from OUTILS.confort_jeu import passer_suite
 
 def page8(gameState: dict) -> int:
     res: int = -2
     statut(gameState)      #comme c'est la fin de la journée on rappelle les stats du joueur et ce qu'il possède.
+    passer_suite()
     print("La nuit commence à tomber. Tu regagnes ton campement sur la plage.")
 
     if "briquet" in gameState["inventaire"]:   # Le briquet conditionne l'accès au mini-jeu.
@@ -22,6 +23,7 @@ def page8(gameState: dict) -> int:
                 ascii_feu_camp()
                 gameState["vie"] += 10
                 print("Tu réussis à allumer un feu : sa chaleur te redonne un peu de vie.")
+                passer_suite()
                 if "stock_poissons" in gameState["inventaire"]:
                     gameState["energie"] += 30
                     gameState["inventaire"].remove("stock_poissons")

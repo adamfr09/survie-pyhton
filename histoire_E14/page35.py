@@ -1,5 +1,9 @@
+from OUTILS.confort_jeu import passer_suite
+
 def page35(gameState: dict) -> int:
     res: int = -2
+    passer_suite()
+
     inventaire: list = gameState["inventaire"]
 
     # Ces variables sont nécessaires car en passant par la page 28, sans passer par la page 27, le joueur peut avoir une fusée de détresse sans avoir signal_pret.
@@ -7,10 +11,11 @@ def page35(gameState: dict) -> int:
     peut_tenter_radeau: bool = "radeau_solide" in inventaire or "radeau_fragile" in inventaire
 
     print("=== JOUR 4 — LE DÉNOUEMENT ===")
-    print("Quatrième matin sur l'île. Après plusieurs jours d'efforts, tu dois tenter ta chance, car il n'y a plus de nourriture sur l'ile")
+    print("Quatrième matin sur l'île. Après plusieurs jours d'efforts, tu dois tenter ta chance, car il n'y a plus de nourriture sur l'île")
 
     # Sans aucun moyen de départ, le joueur perd directement.
     if not peut_signal and not peut_tenter_radeau:
+        passer_suite()
         print("Tu n'as plus de fusée, de matériel pour un signal ni d'embarcation.")
         print("Les jours passent, seul et sans secours.")
         print("Tu meurs doucement, et tu repenses à ces bons souvenirs d'IMAMI")

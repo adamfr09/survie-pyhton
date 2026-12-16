@@ -19,11 +19,11 @@ def page18(gameState: dict) -> int:
             gameState["inventaire"].append("indice_relief")
             res = 22
         else:
-            print("Dommage, tu n'as pas de couteau pour couper les lianes. Tu essaie de les enlever à la main mais tu te blesse. Le poste reste inaccessible et tu repars bredouille.")
+            print("Dommage, tu n'as pas de couteau pour couper les lianes. Tu essaies de les enlever à la main mais tu te blesses. Le poste reste inaccessible et tu repars bredouille.")
             gameState["energie"] -= 10
             res = 21
     else:
-        print("Tu marche un peu, tu te griffe dasn les ronces, mais tu arrive à observer les courants et les reliefs. Tu notes quelques repères utiles.")
+        print("Tu marches un peu, tu te griffes dans les ronces, mais tu arrives à observer les courants et les reliefs. Tu notes quelques repères utiles.")
         gameState["inventaire"].append("indice_relief")
         gameState["energie"] -= 10
         res = 22

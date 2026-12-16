@@ -1,5 +1,9 @@
+from OUTILS.confort_jeu import passer_suite
+
 def page36(gameState: dict) -> int:
     res: int = -2
+    passer_suite()
+    
     print("Tu déclenches ton signal en direction du large et tu regardes l'horizon.")
     if "fusée de détresse" in gameState["inventaire"]:
         gameState["inventaire"].remove("fusée de détresse")

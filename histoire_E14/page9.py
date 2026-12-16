@@ -1,7 +1,9 @@
 from OUTILS.mort import mort
+from OUTILS.confort_jeu import passer_suite
 
 def page9(gameState: dict) -> int:
     res: int = -2
+    passer_suite()
 
     print("Au cœur de la forêt, tu découvres des piquets de bois plantés dans le sol.")
     print("Un autre naufragé a vécu ici avant toi ! Tu repères des marques vers le nord.")

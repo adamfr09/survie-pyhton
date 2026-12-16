@@ -1,7 +1,10 @@
 from OUTILS.mort import mort
+from OUTILS.confort_jeu import passer_suite
 
 def page21(gameState: dict) -> int:
     res: int = -2
+    passer_suite()
+    
     print("La fin de la deuxième journée approche. Tu rejoins le rivage pour trouver de quoi manger avant la nuit.")
     if "canne à pêche" in gameState["inventaire"]:
         print("Heureusement, tu as gardé ta canne à pêche. Tu attrapes quelques poissons et reprends de l'énergie.")
