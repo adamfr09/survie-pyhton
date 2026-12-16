@@ -1,6 +1,6 @@
-from mort import mort
+from OUTILS.mort import mort
 from ASCII.ascii_tempete import ascii_tempete
-from statut import statut
+from OUTILS.statut import statut
 
 
 def page12(gameState: dict) -> int:

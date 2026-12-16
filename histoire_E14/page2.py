@@ -10,8 +10,8 @@ def page2(gameState: dict) -> int:
             print("Choix invalide. Saisis 1 ou 2.")
     if choix == "1":
         gameState["inventaire"].append("abri")
-        gameState["energie"] -= 20   #cette notation -= ou += permet de modifier la variable et de vrmt faire une histoire complète , avec les choix qui se traduisent par ce changement de valeur. si on donnait juste une valeur, ca n'aurait pas de sens car les choix n'aurait plus d'important au fil de l'histoire
-        print("Tu construis un abri . L'effort te coûte de l'énergie, mais tu seras protégé de la pluie et du vent en cas de tempête.")
+        gameState["energie"] -= 20   #cette notation -= ou += permet de modifier la variable et de vraiment faire une histoire complète, avec les choix qui se traduisent par ce changement de valeur. si on donnait juste une valeur, ça n'aurait pas de sens car les choix n'auraient plus d'importance au fil de l'histoir0.e
+        print("Tu construis un abri. L'effort te coûte de l'énergie, mais tu seras protégé de la pluie et du vent en cas de tempête.")
         res = 4
     elif choix == "2":
         gameState["inventaire"].append("canne à pêche")

@@ -15,12 +15,12 @@ def page3(gameState: dict) -> int:
         gameState["energie"] += 10
         if "stock_poissons" not in gameState["inventaire"]:
             gameState["inventaire"].append("stock_poissons")
-        print("Tu attrapes plusieurs poissons et en gardes pour plus tard. Tu récupères de l'énergie et auras un repas pour la nuit si tu allume un feu.")
+        print("Tu attrapes plusieurs poissons et en garde pour plus tard. Tu récupères de l'énergie et auras un repas pour la nuit si tu allume un feu.")
         res = 5
     else:
         gameState["energie"] -= 5
         gameState["vie"] += 20
-        print("Tu te reposes et récupères de la vie, mais tu ne constitues aucune réserve de nourriture. Fait attention")
+        print("Tu te reposes et récupères de la vie, mais tu ne constitues aucune réserve de nourriture. Fais attention")
         res = 8
     print(f"Vie : {gameState['vie']}")
     print(f"Énergie : {gameState['energie']}")

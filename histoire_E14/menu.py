@@ -1,4 +1,4 @@
-from statut import statut
+from OUTILS.statut import statut
 
 def menu() -> dict:
     """Prépare une nouvelle partie et retourne l'état initial du joueur."""
@@ -14,6 +14,7 @@ def menu() -> dict:
         "vie": 60,
         "inventaire": [],
         "malade": False,
+        "recit": False,
         "jour": 1,
     }
     print("Bienvenue,", nom, "! Après un naufrage, tu échoues sur une île inconnue. Tu es épuisé et tu n'as presque plus de réserves. Il va falloir t'organiser pour survivre.")

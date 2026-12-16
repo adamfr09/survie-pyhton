@@ -1,4 +1,4 @@
-from mort import mort
+from OUTILS.mort import mort
 
 def page10(gameState: dict) -> int:
     res: int = -2

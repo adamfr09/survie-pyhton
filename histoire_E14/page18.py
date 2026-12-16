@@ -1,4 +1,4 @@
-from mort import mort
+from OUTILS.mort import mort
 
 def page18(gameState: dict) -> int:
     res: int = -2
@@ -18,7 +18,7 @@ def page18(gameState: dict) -> int:
             gameState["inventaire"].append("indice_relief")
             res = 22
         else:
-            print("Dommage, tu n'as pas de couteau pour couper les lianes. Tu essaie des les enlever à la mains mais tu te blesse. Le poste reste inaccessible et tu repars bredouille.")
+            print("Dommage, tu n'as pas de couteau pour couper les lianes. Tu essaie de les enlever à la main mais tu te blesse. Le poste reste inaccessible et tu repars bredouille.")
             gameState["energie"] -= 10
             res = 21
     else:

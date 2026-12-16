@@ -1,4 +1,4 @@
-from mort import mort
+from OUTILS.mort import mort
 
 def page20(gameState: dict) -> int:
     res: int = -2
@@ -7,7 +7,7 @@ def page20(gameState: dict) -> int:
         gameState["malade"] = False
         gameState["vie"] += 25
     else:
-        print("Dommage, tu as fait le mauvais choix. La plante etait toxique : tu tombes malade et ton état s'aggrave.")
+        print("Dommage, tu as fait le mauvais choix. La plante était toxique : tu tombes malade et ton état s'aggrave.")
         gameState["malade"] = True
         gameState["vie"] -= 35
     res = 21
