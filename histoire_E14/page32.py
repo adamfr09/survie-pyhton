@@ -10,5 +10,3 @@ def page32(gameState: dict) -> int:
     if mort(gameState):
         res = -1
     return res
-
-#page 32 très classique, pour finir la journée et verifier qu'il y a assez d'energie.
