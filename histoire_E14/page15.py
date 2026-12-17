@@ -7,6 +7,9 @@ def page15(gameState: dict) -> int:
 
     print("=== JOUR 2 ===")
     print("Le soleil revient après la tempête. Grâce à ton abri, tu as passé la nuit au sec et évité de tomber malade.")
+    print("Tu trouve des fruits pres de ton campement. Tu as de la chance")
+    gameState["energie"] += 20
+    gameState["vie"] += 20
     ascii_abri_soleil()
     print("La mer agitée a rejeté de nouveaux débris.")
     print("1 - Fouiller les débris  2 - Explorer les hauteurs de l'île")
