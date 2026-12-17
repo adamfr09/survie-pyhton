@@ -4,6 +4,9 @@ def page13(gameState: dict) -> int:
     res: int = -2
     print("=== JOUR 2 ===")
     print("Tu te réveilles trempé et fiévreux après cette nuit passée sous la pluie.")
+    print("Tu trouve des fruits pres de ton campement. Tu as de la chance")
+    gameState["energie"] += 20
+    gameState["vie"] += 20
     print("Tu dois trouver de l'aide avant que ton état ne s'aggrave.")
     print("1 - Chercher dans la forêt  2 - Fouiller les débris rejetés par la tempête")
     choix: str = ""

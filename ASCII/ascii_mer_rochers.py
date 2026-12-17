@@ -13,7 +13,7 @@ import time
 # Palette :
 # 0 = ciel, 1 = eau foncée, 2 = eau moyenne, 3 = écume / crête de vague,
 # 4 = rocher sombre, 5 = rocher moyen, 6 = reflet rocher
-PALETTE = [
+PALETTE: list[tuple[int, int, int]] = [
     (18, 28, 52),
     (20, 72, 126),
     (36, 128, 178),
@@ -26,8 +26,8 @@ PALETTE = [
 LARGEUR: int = 72
 HAUTEUR: int = 24  # 12 lignes dans le terminal avec '▀'
 
-# Quelques rochers isolés au milieu de l'eau (lignes 10 à 14)
-MASQUE_ROCHERS: list = [
+# Quelques rochers isolés au milieu de l'eau (72 colonnes x 24 lignes)
+MASQUE_ROCHERS: list[str] = [
     "........................................................................",
     "........................................................................",
     "........................................................................",
@@ -54,7 +54,7 @@ MASQUE_ROCHERS: list = [
     "........................................................................",
 ]
 
-FRAMES_SIMPLE: list = [
+FRAMES_SIMPLE: list[str] = [
     """
     ~ ~     ~ ~       ~ ~       ~ ~     ~ ~       ~ ~     ~ ~
  ~~     ~~      ~~        ~~        ~~      ~~        ~~     ~~
@@ -92,29 +92,27 @@ def couleurs_disponibles() -> bool:
     return res
 
 
-def fg(c: tuple) -> str:
+def fg(c: tuple[int, int, int]) -> str:
     """Code ANSI pour la couleur du texte."""
-    res: str = f"\033[38;2;{c[0]};{c[1]};{c[2]}m"
-    return res
+    return f"\033[38;2;{c[0]};{c[1]};{c[2]}m"
 
 
-def bg(c: tuple) -> str:
+def bg(c: tuple[int, int, int]) -> str:
     """Code ANSI pour la couleur du fond."""
-    res: str = f"\033[48;2;{c[0]};{c[1]};{c[2]}m"
-    return res
+    return f"\033[48;2;{c[0]};{c[1]};{c[2]}m"
 
 
-RESET = "\033[0m"
+RESET: str = "\033[0m"
 
 
-def construire_grille(phase: int) -> list:
+def construire_grille(phase: int) -> list[list[int]]:
     """Construit une image animée de la mer avec vagues et quelques rochers."""
-    grille: list = []
+    grille: list[list[int]] = []
     for y in range(HAUTEUR):
-        ligne: list = []
-        masque_y: str = MASQUE_ROCHERS[y]
+        ligne: list[int] = []
+        masque_y: str = MASQUE_ROCHERS[y] if y < len(MASQUE_ROCHERS) else ""
         for x in range(LARGEUR):
-            c_rocher: str = masque_y[x]
+            c_rocher: str = masque_y[x] if x < len(masque_y) else "."
             if c_rocher != ".":
                 ligne.append(int(c_rocher))
             elif y < 7:
@@ -134,12 +132,12 @@ def construire_grille(phase: int) -> list:
     return grille
 
 
-def rendre_grille(grille: list) -> list:
+def rendre_grille(grille: list[list[int]]) -> list[str]:
     """Convertit la grille de pixels en lignes ANSI avec '▀'."""
-    lignes: list = []
+    lignes: list[str] = []
     for y in range(0, len(grille) - 1, 2):
-        haut: list = grille[y]
-        bas: list = grille[y + 1]
+        haut: list[int] = grille[y]
+        bas: list[int] = grille[y + 1]
         ligne: str = ""
         for x in range(LARGEUR):
             ligne += fg(PALETTE[haut[x]]) + bg(PALETTE[bas[x]]) + "▀"
@@ -153,8 +151,8 @@ def ascii_mer_rochers(tours: int = 24) -> None:
         print()
         nb_lignes: int = HAUTEUR // 2
         for phase in range(tours):
-            grille: list = construire_grille(phase)
-            lignes: list = rendre_grille(grille)
+            grille: list[list[int]] = construire_grille(phase)
+            lignes: list[str] = rendre_grille(grille)
             if phase > 0:
                 print(f"\033[{nb_lignes}A", end="")
             print("\n".join(lignes))
