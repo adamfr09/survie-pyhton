@@ -29,9 +29,10 @@ def ascii_feu_camp(cycles: int = 12, delai: float = 0.12) -> None:
         print("      /______\\")
         return
 
-    sys.stdout.write("\033[s")
+    print()
     for phase in range(cycles):
-        sys.stdout.write("\033[u")
+        if phase > 0:
+            sys.stdout.write(f"\033[{len(IMAGE)}A")
         for y, row in enumerate(IMAGE):
             line = ""
             for x, char in enumerate(row):
@@ -46,5 +47,4 @@ def ascii_feu_camp(cycles: int = 12, delai: float = 0.12) -> None:
             sys.stdout.write(line + RESET + "\n")
         sys.stdout.flush()
         time.sleep(delai)
-    sys.stdout.write("\033[u")
-    sys.stdout.flush()
+    print()

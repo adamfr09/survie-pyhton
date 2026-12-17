@@ -139,15 +139,10 @@ def ascii_tempete(cycles: int = 36, delai: float = 0.08) -> None:
         return
 
     hauteur = len(FOND) // 2
-    # Sauvegarde la position juste après le récit précédent. Chaque image est
-    # redessinée à cet endroit : les lignes affichées avant l'animation restent intactes.
-    sys.stdout.write("\033[s")
+    print()
     for phase in range(cycles):
-        sys.stdout.write("\033[u")
+        if phase > 0:
+            sys.stdout.write(f"\033[{hauteur}A")
         sys.stdout.write("\n".join(rendre_image(construire_grille(phase))) + "\n")
         sys.stdout.flush()
         time.sleep(delai)
-    # Laisse la dernière image visible et place le curseur juste en dessous.
-    sys.stdout.write("\033[u")
-    sys.stdout.write("\n".join(rendre_image(construire_grille(cycles - 1))) + "\n")
-    sys.stdout.flush()
