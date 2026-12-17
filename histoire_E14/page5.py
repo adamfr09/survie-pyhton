@@ -4,6 +4,7 @@ from OUTILS.confort_jeu import passer_suite
 def page5(gameState: dict) -> int:
     res: int = -2
     passer_suite() #Le joueur doit appuyer sur entrée pour afficher la suite de l'histoire ce qui permet d'aérer le texte.
+    print("Un bateau passe au large l'île.")
     ascii_bateau_loin()
     if "fusée de détresse" in gameState["inventaire"]:
         print("Le bateau est très loin. Tu pourrais tenter d'attirer son attention avec ta fusée de détresse.")
