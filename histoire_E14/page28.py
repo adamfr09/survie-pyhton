@@ -5,7 +5,7 @@ def page28(gameState: dict) -> int:
     res: int = -2
     print("En longeant la paroi, tu découvres un ancien mécanisme d'accès, couvert de rouille.")
 
-    # La carte est une liste de listes : chaque sous-liste représente une partie de l'île. On s'est aidé de l'ia pour faire cette liste de liste
+    # La carte est une liste de listes 
     carte_ile: list[list[str]] = [
         ["~ ", "~ ", "~ ", "~ ", "~ ", "~ ", "~ ", "~ ", "~ ", "~ ", "~ ", "~ ", "~ "],
         ["~ ", "~ ", "~ ", "= ", "= ", "= ", "= ", "= ", "= ", "= ", "= ", "~ ", "~ "],
@@ -19,11 +19,11 @@ def page28(gameState: dict) -> int:
         ["~ ", "~ ", "~ ", "~ ", "~ ", "~ ", "~ ", "~ ", "~ ", "~ ", "~ ", "~ ", "~ "],
     ]
     print("Tu repères rapidement les environs sur un petit schéma :")
-    # Une boucle parcourt chaque rangée de la carte pour l'afficher.
+    # La boucle dans la boucle, permet d'afficher chaque case une à une.
     for rangee in carte_ile:
         ligne: str = " "
         for case in rangee:
-            ligne += case
+            ligne += case  #à chaque tour de la boucle, une case est ajoutée à la ligne avant de print la ligne entière.
         print(ligne)
     print("Légende : ~  Mer | = Plage | # Forêt | ^ Falaise ")
     passer_suite()
