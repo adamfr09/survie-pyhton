@@ -1,5 +1,6 @@
 from OUTILS.mort import mort
 from ASCII.poste_observation import ascii_poste_observation
+
 def page18(gameState: dict) -> int:
     res: int = -2
     print("En montant sur les hauteurs de l'île, tu repères un ancien poste d'observation en bois.")

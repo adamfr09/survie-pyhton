@@ -9,7 +9,7 @@ def page29(gameState: dict) -> int:
 
     # Le passage débloqué à la page précédente évite de perdre du temps à chercher un détour.
     if "acces_debloque" in gameState["inventaire"]:
-        print("Le passage que tu as débloqué te permet de rejoindre rapidement le campement. Ca te permet d'economiser de l'energie, bien utile dasn cette fin de parcours")
+        print("Le passage que tu as débloqué te permet de rejoindre rapidement le campement. Ce qui te permet d'économiser de l'énergie, bien utile dans cette fin d'aventure.")
         gameState["energie"] -= 5
     else:
         print("Tu dois contourner les rochers pour rejoindre le campement.")

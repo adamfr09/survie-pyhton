@@ -1,5 +1,6 @@
 from OUTILS.mort import mort
 from ASCII.ascii_nuit_ile import ascii_nuit_ile
+from OUTILS.confort_jeu import passer_suite
 
 def page34(gameState: dict) -> int:
     res: int = -2

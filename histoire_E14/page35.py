@@ -11,7 +11,7 @@ def page35(gameState: dict) -> int:
     peut_tenter_radeau: bool = "radeau_solide" in inventaire or "radeau_fragile" in inventaire
 
     print("=== JOUR 4 — LE DÉNOUEMENT ===")
-    print("Quatrième matin sur l'île. Après plusieurs jours d'efforts, tu dois tenter ta chance, car il n'y a plus de nourriture sur l'île")
+    print("Quatrième matin sur l'île. Après plusieurs jours d'efforts, tu dois tenter ta chance car il n'y a plus de nourriture sur l'île")
 
     # Sans aucun moyen de départ, le joueur perd directement.
     if not peut_signal and not peut_tenter_radeau:

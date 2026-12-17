@@ -1,5 +1,6 @@
 from ASCII.ascii_fusée_detresse import ascii_fusee_detresse
 from ASCII.ascii_feu_camp_fumee import ascii_feu_camp_fumee
+from OUTILS.confort_jeu import passer_suite
 def page36(gameState: dict) -> int:
     res: int = -2
     passer_suite()

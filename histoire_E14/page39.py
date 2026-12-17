@@ -1,5 +1,6 @@
 from ASCII.ascii_traversee import ascii_traversee
 from ASCII.ascii_radeau_plage_ville import ascii_radeau_plage_ville
+from OUTILS.confort_jeu import passer_suite
 
 def page39(gameState: dict) -> int:
     res: int = -2

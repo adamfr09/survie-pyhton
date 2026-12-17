@@ -1,4 +1,6 @@
 from ASCII.ascii_radeau import ascii_radeau
+from OUTILS.confort_jeu import passer_suite
+
 def page30(gameState: dict) -> int:
     res: int = -2
     passer_suite()
